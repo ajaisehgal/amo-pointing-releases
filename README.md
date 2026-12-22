@@ -2,21 +2,25 @@
 
 AMO Pointing builds a pointing model for a telescope. It slews the mount around the sky, plate-solves a short exposure at each point, fits a pointing model to those samples, and can write the coefficients to the mount controller after a preview, a backup, and a confirmation. While primarily designed for Astrometric Instruments ATCP controlled mounts, it can be used for any mount that accepts pointing coefficients.
 
+## Safety Notice — Use at Your Own Risk
+
+AMO Pointing actively commands the telescope mount, camera, and dome. **Use at your own risk.** You are solely responsible for monitoring the mount, cables, pier or tripod clearance, dome or roof state, and physical safety limits at all times, and for keeping hardware limits and emergency stops configured and within reach. The software is provided "as is", without warranty of any kind. The author is not liable for equipment damage, cable snags, pier collisions, or personal injury.
+
 ## Platforms
 
 | Computer | How it connects | Installer |
 | --- | --- | --- |
-| Mac with Apple silicon (M1 and later) | INDI or ASCOM Alpaca | `AMO-Pointing-1.5.6-macos-arm64.pkg` |
-| Mac with an Intel processor | INDI or ASCOM Alpaca | `AMO-Pointing-1.5.6-macos-x86_64.pkg` |
-| Windows 10 or 11, x86-64 | ASCOM Alpaca | `AMO-Pointing-1.5.6-windows-x86_64-setup.exe` |
-| Linux x86-64: Ubuntu 24.04 or later, Arch, and StellarMate X | INDI or ASCOM Alpaca | `amo-pointing-1.5.6-linux-x86_64.run` |
-| Linux aarch64: Raspberry Pi OS Trixie and Raspberry Pi-based StellarMate | INDI or ASCOM Alpaca | `amo-pointing-1.5.6-linux-aarch64.run` |
+| Mac with Apple silicon (M1 and later) | INDI or ASCOM Alpaca | `AMO-Pointing-1.5.7-macos-arm64.pkg` |
+| Mac with an Intel processor | INDI or ASCOM Alpaca | `AMO-Pointing-1.5.7-macos-x86_64.pkg` |
+| Windows 10 or 11, x86-64 | ASCOM Alpaca | `AMO-Pointing-1.5.7-windows-x86_64-setup.exe` |
+| Linux x86-64: Ubuntu 24.04 or later, Arch, and StellarMate X | INDI or ASCOM Alpaca | `amo-pointing-1.5.7-linux-x86_64.run` |
+| Linux aarch64: Raspberry Pi OS Trixie and Raspberry Pi-based StellarMate | INDI or ASCOM Alpaca | `amo-pointing-1.5.7-linux-aarch64.run` |
 
 Linux builds need glibc 2.39 or later and an X11 or Wayland desktop.
 
 ## Download
 
-**[Latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest)** · **[Version 1.5.6](https://github.com/ajaisehgal/amo-pointing-releases/releases/tag/v1.5.6)**
+**[Latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest)** · **[Version 1.5.7](https://github.com/ajaisehgal/amo-pointing-releases/releases/tag/v1.5.7)**
 
 Each installer includes this user guide as a PDF and the third-party notices. `SHA256SUMS.txt` on the release lists the checksum of every installer.
 

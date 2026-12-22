@@ -1,4 +1,4 @@
-# AMO Pointing 1.5.6 User Guide
+# AMO Pointing 1.5.7 User Guide
 
 AMO Pointing builds a pointing model for your telescope. It slews the mount around the sky, takes a short exposure at each point, plate-solves the image, and records where the mount thought it was against where it really was. It then fits a pointing model to those samples, shows how good the fit is, and can write the coefficients to the mount controller, with a backup and a confirmation before anything is sent.
 
@@ -8,7 +8,7 @@ It runs on macOS (Apple silicon and Intel), on Linux including StellarMate (x86_
 
 ## Contents
 
-- [What's New](#whats-new)
+- [Safety Notice — Use at Your Own Risk](#safety-notice--use-at-your-own-risk)
 - [Before You Start](#before-you-start)
 - [Downloads](#downloads)
 - [Installing on macOS](#installing-on-macos)
@@ -29,44 +29,20 @@ It runs on macOS (Apple silicon and Intel), on Linux including StellarMate (x86_
 - [Troubleshooting and FAQ](#troubleshooting-and-faq)
 - [License and Third-Party Software](#license-and-third-party-software)
 
-# What's New
+# Safety Notice — Use at Your Own Risk
 
-Version 1.5.6:
+AMO Pointing actively commands your telescope mount, camera, and dome. It slews the mount, can park and stop it, takes exposures, and can open, close, and rotate a dome.
 
-- **Export And Write names the built-in profiles ATCS and Generic.** The Profile list shows those labels. Saved settings, the command line (`--profile atcs` or `--profile generic`), and mount-profile files still use `atcs` and `generic`, and either spelling is accepted.
+**Use at your own risk.** You are solely responsible for monitoring the mount, cables, pier or tripod clearance, dome or roof state, and physical safety limits at all times, and for ensuring hardware limits and emergency stops are properly configured and accessible.
 
-Version 1.5.5:
-
-- **Closing a pointing model clears the fit.** **Close** removes that model's Fitted Terms, fit summary, RMS and LOOCV readout, residual and sky plots, and polar-alignment report. A closed model is not left on screen, and Export And Write has no fit to preview or write.
-- **Preview asks the mount only for the coefficients being written.** On ASCOM Alpaca with the `atcs` profile, Preview, the backup, and the read-back after Write send CommandString getters for the terms in that fit. **Revert** restores that same set, and the other coefficients on the controller stay as they are.
-
-Version 1.5.4:
-
-- **Harmonic ATCL commands match the controller.** A frequency read is `Px1f` (the setter `PX1f` with a lowercase second letter), not `PG` plus the setter. Frequency is sent unsigned with two decimals (`PX1f4.00`), magnitude unsigned with one decimal (`PX1m6.0`), and phase signed with three decimals (`PX1p+90.000`). Magnitude is zero or positive: 900 arcsec at frequency 1, and 200 arcsec at every other frequency. A harmonic the controller does not implement is skipped, so Preview and Write of the geometric coefficients still succeed. U1 and V1 are read the same way; an equatorial fit does not fill them.
-- **Preview always lists the fitted coefficients.** If the live read fails, the table stays on screen with a note that the comparison and the direct write are not available, and that export to a file still works. A `generic` profile on an Alpaca mount does not send ATCL commands. Direct CommandString writes stay on the `atcs` profile. INDI still writes `POINTING_COEFFICIENTS` and ATCS properties.
-
-Version 1.5.3:
-
-- **ATCS writes over ASCOM Alpaca work end to end.** Preview, Write, and Revert send each ATCS command through the driver's CommandString with Raw set to false, so the driver adds the controller's framing and both reads and writes succeed.
-- **Each term shows where it goes.** Hold the pointer over a term, or a Fitted Terms row, to see the ATCS coefficient it maps to, with its sign and scale, or that ATCS does not take it.
-- **Revert To Latest Backup** stays disabled until a backup file exists for the connected mount.
-- With the `generic` profile on an ASCOM Alpaca mount, **Preview** lists the coefficients offline instead of trying to read ATCS values from a mount that is not ATCS, and **Write These Coefficients** explains that only `atcs` writes over Alpaca.
-- Harmonic frequency is kept to the 0.01 step the ATCS controller stores, so its read-back matches.
-- **Installers are self-contained.** The macOS package now carries its own Qt, FFmpeg, and INDI client libraries, so nothing else needs to be installed on the Mac. Every installer includes this guide as a PDF and the third-party notices.
-
-Version 1.5.2:
-
-- **INDI disconnects are noticed.** When an INDI server stops, crashes, or drops off the network, the Mount, Dome, and Camera boxes on that server turn to **Disconnected** within seconds, and **Connect** works again once the server is back.
-- **ATCS writes verify cleanly.** Each coefficient is rounded to the 0.1 arcsec the ATCS controller keeps before it is sent, so the read-back after a write matches.
-
-The 1.5 series also brought the **Web Camera** beside the **Ring Camera** on the Observatory Camera tab, an adjustable **Auto-Reconnect** interval for Live View, the Dome box's five status lights on one line, and a **Write These Coefficients** button that stays disabled, with the reason in its tooltip, until a Preview with a connected mount passes.
+The software is provided "as is", without warranty of any kind. The author is not liable for equipment damage, cable snags, pier collisions, or personal injury.
 
 # Before You Start
 
 ## What You Need
 
-- A mount, a camera on the telescope, and optionally a dome, each with an INDI driver (macOS and Linux) or an ASCOM or Alpaca driver (any platform). AMO Pointing writes the finished model straight to an ATCS controller; for any other mount it exports the coefficients to a file for the mount's own software (see [ATCS Versus Other Mounts](#atcs-versus-other-mounts)).
-- A plate solver. AMO Pointing installs **ASTAP** and its star database for you from **Setup → Plate Solvers**. **Astrometry.net** (`solve-field`) is also supported on macOS and Linux.
+- A mount, a camera on the telescope, and optionally a dome, each with an INDI driver (macOS and Linux) or an ASCOM or Alpaca driver (any platform). AMO Pointing writes the finished model straight to an Astrometric Instruments ATCS Controller (ATCS); for any other mount it exports the coefficients to a file for the mount's own software (see [ATCS Versus Other Mounts](#atcs-versus-other-mounts)).
+- A plate solver. AMO Pointing installs **ASTAP** and its star database for you from **Setup → Plate Solvers…**. **Astrometry.net** (`solve-field`) is also supported on macOS and Linux.
 - The telescope's focal length and the camera's pixel size and sensor size, so the solver knows the field of view. AMO Pointing can read the last two from the camera.
 - The site's latitude, longitude, and elevation.
 
@@ -75,7 +51,7 @@ The 1.5 series also brought the **Web Camera** beside the **Ring Camera** on the
 | Platform | Requirement |
 | --- | --- |
 | macOS | macOS 12 Monterey or later. Apple silicon (arm64) or Intel (x86_64). |
-| Linux | 64-bit x86_64 or aarch64 with glibc 2.39 or later and an X11 or Wayland desktop. StellarMate X (x86_64) and Raspberry Pi-based StellarMate units (aarch64) are supported. |
+| Linux | Ubuntu 24.04 or later, Raspberry Pi OS Trixie 64-bit, Arch Linux and StellarMate OS, or any other 64-bit x86_64 or aarch64 Linux with glibc 2.39 or later, an X11 or Wayland desktop, and the system's FFmpeg for Live View. |
 | Windows | Windows 10 or 11, 64-bit. The ASCOM Platform for ASCOM drivers. |
 | Screen | 1280 × 800 or larger. The window works best at 1600 × 1000 or more. |
 | Disk | About 300 MB for the program. ASTAP and its D50 database take about 1 GB more; D80 about 1.5 GB. |
@@ -86,25 +62,24 @@ AMO Pointing is a network client. It opens no listening ports of its own. Allow 
 
 | Port | Protocol | Used For |
 | --- | --- | --- |
-| 7624 | TCP | The usual INDI server (camera, dome, and many mounts). |
-| 7625 | TCP | A second INDI server, commonly used for the ATCS mount driver. Any port works; this guide uses 7625 for the mount. |
+| 7624 | TCP | The standard INDI port. A Flatpak or libindi 2.2 or later that includes `indi_atcs_telescope` serves the mount here, with the camera and dome. |
+| 7625 | TCP | Optional. Any free TCP port, such as 7625, for a second `indiserver` when this computer's libindi does not include `indi_atcs_telescope` and you run that driver yourself. See [The ATCS INDI Driver on Its Own](#the-atcs-indi-driver-on-its-own). |
 | 11111 | TCP | ASCOM Alpaca (HTTP), the default port of ASCOM Remote and most Alpaca servers. |
 | 32227 | UDP | Alpaca discovery (broadcast). Only used by **Discover**. |
-| 5624 | TCP | SSH on StellarMate, for copying the installer. |
 | 443 | TCP | Ring Camera, the plate-solver downloads, and HTTPS web cameras. |
 | 554 / 322 | TCP | RTSP and RTSPS Live View from a web camera. |
 
 # Downloads
 
-Choose the file for your computer. The `.pkg`, `.run`, and `setup.exe` files are the installers. The `.tar.gz` and `.zip` files hold the same program for a manual or portable install.
+Version 1.5.7 is on the [latest AMO Pointing release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest). The `.pkg`, `.run`, and `setup.exe` files are the installers. The `.zip` is the portable Windows build. [SHA256SUMS.txt](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/SHA256SUMS.txt) lists the checksum of each file.
 
 | Computer | File |
 | --- | --- |
-| Mac with Apple silicon (M1 and later) | `AMO-Pointing-1.5.6-macos-arm64.pkg` |
-| Mac with an Intel processor | `AMO-Pointing-1.5.6-macos-x86_64.pkg` |
-| StellarMate X and other x86_64 Linux | `amo-pointing-1.5.6-linux-x86_64.run` or `amo-pointing-1.5.6-linux-x86_64.tar.gz` |
-| Raspberry Pi-based StellarMate and other aarch64 Linux | `amo-pointing-1.5.6-linux-aarch64.run` or `amo-pointing-1.5.6-linux-aarch64.tar.gz` |
-| Windows 10 or 11, 64-bit | `AMO-Pointing-1.5.6-windows-x86_64-setup.exe` or `amo-pointing-1.5.6-windows-x86_64.zip` |
+| Mac with Apple silicon (M1 and later) | [AMO-Pointing-1.5.7-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-macos-arm64.pkg) |
+| Mac with an Intel processor | [AMO-Pointing-1.5.7-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-macos-x86_64.pkg) |
+| StellarMate X and other x86_64 Linux | [amo-pointing-1.5.7-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-linux-x86_64.run) |
+| Raspberry Pi-based StellarMate and other aarch64 Linux | [amo-pointing-1.5.7-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-linux-aarch64.run) |
+| Windows 10 or 11, 64-bit | [AMO-Pointing-1.5.7-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-windows-x86_64-setup.exe) or the portable [amo-pointing-1.5.7-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-windows-x86_64.zip) |
 
 On a Mac, **Apple menu → About This Mac** shows **Chip: Apple M…** for Apple silicon or **Processor: Intel** for Intel. On Linux, `uname -m` prints `x86_64` or `aarch64`.
 
@@ -114,9 +89,9 @@ Every installer contains this guide as `AMO-Pointing-User-Guide.pdf` and the lic
 
 ## Run the Installer
 
-1. Double-click `AMO-Pointing-1.5.6-macos-arm64.pkg` (or `-x86_64.pkg` on an Intel Mac).
+1. Double-click [AMO-Pointing-1.5.7-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-macos-arm64.pkg) (or [AMO-Pointing-1.5.7-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-macos-x86_64.pkg) on an Intel Mac).
 2. The package is not notarized by Apple, so macOS stops it the first time:
-   - **macOS 15 Sequoia and later:** macOS says the package "cannot be opened". Click **Done**, open **System Settings → Privacy & Security**, scroll to the message about `AMO-Pointing-1.5.6-macos-…pkg`, and click **Open Anyway**. Enter your password, then click **Open Anyway** again.
+   - **macOS 15 Sequoia and later:** macOS says the package "cannot be opened". Click **Done**, open **System Settings → Privacy & Security**, scroll to the message about `AMO-Pointing-1.5.7-macos-…pkg`, and click **Open Anyway**. Enter your password, then click **Open Anyway** again.
    - **macOS 12 to 14:** Control-click (or right-click) the package in Finder, choose **Open**, then click **Open** in the dialog.
 3. Follow the installer. It asks for an administrator password because it installs into `/Applications`.
 4. Open **AMO Pointing** from Launchpad or the Applications folder.
@@ -138,17 +113,17 @@ amop-cli version
 /Applications/AMOPointing.app/Contents/MacOS/amop --check-live-view
 ```
 
-The first prints `AMO Pointing 1.5.6`. The second prints `Live View: Ready (...)`.
+The first prints `AMO Pointing 1.5.7`. The second prints `Live View: Ready (...)`.
 
 ## First-Time Setup on macOS
 
 A Mac usually talks to the observatory computer over the network: a StellarMate or other Linux box running the INDI servers, or a Windows computer running ASCOM Remote.
 
-**Reaching a StellarMate on the same network.** Use its local name, for example `stellarmate.local`. On **Mount_Camera Setup** choose **Backend: INDI**, enter `stellarmate.local` and port `7625` for the mount (if the ATCS driver runs on its own server) and port `7624` for the camera and dome.
+**Reaching a StellarMate on the same network.** Use its local name, for example `stellarmate.local`. On **Mount_Camera Setup** choose **Backend: INDI**. Port `7624` is the standard INDI port for the mount, camera, and dome. Use another port for the mount only when `indi_atcs_telescope` is running in its own server, as in [The ATCS INDI Driver on Its Own](#the-atcs-indi-driver-on-its-own).
 
 **Reaching a StellarMate from away with Tailscale.** Install Tailscale on the Mac and on the StellarMate and sign both into the same tailnet. Use the StellarMate's MagicDNS name, for example `stellarmate.your-tailnet.ts.net`, or its Tailscale address, as the host. The ports are the same as on the local network. INDI over Tailscale works like a local connection, a little slower for image downloads.
 
-**Plate solvers.** Open **Setup → Plate Solvers**, fill in the optics (or click **Read From INDI** once the camera is connected), and click **Install ASTAP And D50** (the button names the database your field needs). Everything goes into your user Library; no administrator password is needed. For astrometry.net, **Install Solve-Field** uses Homebrew (`brew install astrometry-net`) and then downloads the index files your field needs. See [Plate Solvers](#plate-solvers).
+**Plate solvers.** Open **Setup → Plate Solvers…**. The dialog reads the optics from a connected camera (**Read From INDI**), or you can type them. Click **Install ASTAP And D50** (the button names the database your field needs) and, if you want Astrometry.net, **Install Solve-Field**. Both install from this dialog. Homebrew is not part of the normal setup. If **Install Solve-Field** does not finish, the optional fallback is `brew install astrometry-net`, then **Detect** and **Download Index Files**. See [Plate Solvers](#plate-solvers).
 
 **Observatory Camera.** Pick **Ring Camera** or **Web Camera** under **Observatory Camera** on Mount_Camera Setup, then set it up on the Observatory Camera tab. See [Observatory Camera](#observatory-camera).
 
@@ -164,34 +139,36 @@ The bundle carries its own Qt 6, INDI client library, libnova, and the support l
 
 ## Install on StellarMate
 
-StellarMate's system disk is read-only and is replaced by StellarMate updates. Install as the normal `stellarmate` user, without `sudo` and without a package manager. The installer puts AMO Pointing on the StellarMate Data disk, which survives updates.
+Download the installer on the StellarMate desktop (a monitor, VNC, or StellarMate Web). In a browser, open the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest) and save [amo-pointing-1.5.7-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-linux-x86_64.run). A Raspberry Pi-based StellarMate uses [amo-pointing-1.5.7-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-linux-aarch64.run) instead. SSH is not required, and do not use `sudo`.
 
-From another computer, copy the installer over SSH (StellarMate's SSH port is 5624) and run it:
+Open a terminal and run:
 
 ```sh
-scp -P 5624 amo-pointing-1.5.6-linux-x86_64.run stellarmate@stellarmate.local:
-ssh -p 5624 stellarmate@stellarmate.local
-chmod +x amo-pointing-1.5.6-linux-x86_64.run
-./amo-pointing-1.5.6-linux-x86_64.run
+sh ~/Downloads/amo-pointing-1.5.7-linux-x86_64.run
 ```
 
-Or download the `.run` file in the StellarMate desktop (VNC or a monitor), open a terminal, and run the last two commands.
+On a Raspberry Pi, run `sh ~/Downloads/amo-pointing-1.5.7-linux-aarch64.run`.
 
-The installer prints the folder it used and the installed version. **AMO Pointing** appears in the desktop's application menu (in the Science or Education section).
+StellarMate's system disk is read-only and is replaced by StellarMate updates. The installer sees that disk and installs onto `/run/media/stellarmate/Data/opt/amo-pointing`, which survives those updates. It also adds **AMO Pointing** to the desktop menu, in the Science or Education section, and prints the folder and version it installed.
+
+A headless install is optional. Copy the same `.run` file with `scp`, open a shell with `ssh`, and run the `sh` command above. AMO Pointing itself does not use SSH.
 
 ## Install on Other Linux Systems
 
+AMO Pointing runs on Ubuntu 24.04 or later, Raspberry Pi OS Trixie 64-bit, Arch Linux and StellarMate OS, and any other 64-bit Linux with glibc 2.39 or later. Live View uses the FFmpeg libraries already installed on that system. An X11 or Wayland desktop is required.
+
+Download the installer in a browser on that computer from the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest):
+
+- [amo-pointing-1.5.7-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-linux-x86_64.run) for Ubuntu and other x86_64 systems, including StellarMate X
+- [amo-pointing-1.5.7-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-linux-aarch64.run) for Raspberry Pi OS Trixie 64-bit and other aarch64 systems
+
+Then, with no `sudo`:
+
 ```sh
-chmod +x amo-pointing-1.5.6-linux-x86_64.run
-./amo-pointing-1.5.6-linux-x86_64.run
+sh ~/Downloads/amo-pointing-1.5.7-linux-<arch>.run
 ```
 
-Or unpack the `.tar.gz` and run its installer:
-
-```sh
-tar -xzf amo-pointing-1.5.6-linux-x86_64.tar.gz
-./amo-pointing/install.sh
-```
+Replace `<arch>` with `x86_64` or `aarch64`. `uname -m` prints which one you have. Public releases ship these `.run` installers only.
 
 The `.run` file accepts these options:
 
@@ -218,22 +195,87 @@ Add `~/.local/bin` to your `PATH` if you want to type `amop-cli` in a terminal.
 
 ## First-Time Setup on Linux
 
-**INDI on the same computer.** On a StellarMate, start your equipment profile in the StellarMate app or in KStars/Ekos as usual. The INDI server listens on port 7624. In AMO Pointing choose **Backend: INDI**, host `localhost`, port `7624`, and click **Connect** in each box.
+**INDI on the same computer.** On a StellarMate, start your equipment profile in the StellarMate app or in KStars/Ekos as usual. The INDI server listens on port **7624**. Camera, dome, and any mount driver already in that server use this port. In AMO Pointing choose **Backend: INDI**, host `localhost`, port `7624`, and click **Connect** in the **Mount INDI**, **Dome INDI**, and **Camera INDI** boxes.
 
-**A separate server for the ATCS mount.** If the ATCS driver runs in its own INDI server, for example on port 7625, enter that port in the **Mount INDI** box and leave **Same Server As Mount** unchecked in the Camera and Dome boxes so they use port 7624.
+**The ATCS driver is not in StellarMate's Flatpak yet.** The Astrometric Instruments ATCS INDI driver (`indi_atcs_telescope`) is new. StellarMate's Flatpak does not include it, and neither does an older `libindi`. StellarMate users, and anyone else on a libindi that does not ship the driver, set it up on its own with [The ATCS INDI Driver on Its Own](#the-atcs-indi-driver-on-its-own), just below, until it ships in StellarMate's Flatpak. That section runs `indi_atcs_telescope` in its own `indiserver` on a free port such as 7625 and leaves the camera and dome on 7624. In **Mount INDI**, enter that port. Leave **Same Server As Mount** unchecked in the Camera and Dome boxes so they stay on port 7624. When a future Flatpak or libindi already includes `indi_atcs_telescope`, skip that section and use port 7624 for the mount as well.
 
-**Remote INDI.** From a laptop, use the StellarMate's name (`stellarmate.local`) or its Tailscale name. The INDI server must accept network connections, which StellarMate's does by default.
+**Remote INDI.** From a laptop, use the StellarMate's name (`stellarmate.local`) or its Tailscale name. The INDI server must accept network connections, which StellarMate's does by default. The port is still 7624 unless the ATCS driver is on the separate server above.
 
-**Plate solvers.** **Setup → Plate Solvers → Install ASTAP And D50** downloads ASTAP and the database into your home folder; no root access is needed. StellarMate already includes astrometry.net's `solve-field`. Click **Detect** to find it and **Download Index Files** to fetch the index files your field needs. On another distribution, install your distribution's `astrometry.net` package first.
+**Plate solvers.** Open **Setup → Plate Solvers…**. Click **Install ASTAP And D50** (the button names the database your field needs). That downloads ASTAP and the database into your home folder; no root access is needed. StellarMate already includes `solve-field`: click **Detect**, then **Download Index Files** for the index files your field needs. On another distribution, install its `astrometry.net` package first, then **Detect** and **Download Index Files**. Wait until the button reads **Installed**.
 
 **Camera and dome.** Connect the camera and dome boxes to the server where their drivers run. Set the cooler target in the Camera box before a run.
+
+## The ATCS INDI Driver on Its Own
+
+Port **7624** is the standard INDI port. StellarMate's Flatpak does not include `indi_atcs_telescope` yet, so the steps below are what a StellarMate, or an older libindi, uses until that driver ships there. A later Flatpak or libindi that already includes the driver can run it on 7624 with the rest of the equipment profile: **Mount INDI** host `localhost` (or the computer's name), port `7624`, device **Astrometric ATCS**.
+
+Build and run the driver yourself only when this computer's libindi or Flatpak does not include `indi_atcs_telescope`, or when you want that driver beside an `indiserver` that is already using 7624. Any free TCP port works. The steps below use **7625** as that second port. They do not replace the server on 7624.
+
+On Debian or Ubuntu, install the build tools and the INDI development package, then build [indilib/indi](https://github.com/indilib/indi) and install it under `/usr/local` so the packaged server on 7624 is left in place:
+
+```sh
+sudo apt-get install -y git cmake ninja-build build-essential \
+    libindi-dev libnova-dev libcfitsio-dev zlib1g-dev libgsl-dev libusb-1.0-0-dev libev-dev
+git clone --depth 1 https://github.com/indilib/indi.git
+cd indi
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
+cmake --build build --target indi_atcs_telescope
+sudo cmake --install build
+```
+
+`indi_atcs_telescope` is then `/usr/local/bin/indi_atcs_telescope`. The same install provides `/usr/local/bin/indiserver`, built with that driver. Start only the mount:
+
+```sh
+/usr/local/bin/indiserver -p 7625 /usr/local/bin/indi_atcs_telescope
+```
+
+To run the camera, dome, focuser, and weather drivers in that same server, add each installed driver executable on the same command. Simulators that ship with INDI show the shape of the command; replace them with the drivers you actually use:
+
+```sh
+/usr/local/bin/indiserver -p 7625 \
+    /usr/local/bin/indi_atcs_telescope \
+    indi_simulator_ccd indi_simulator_dome indi_simulator_focus indi_simulator_weather
+```
+
+If those other devices stay on the server at 7624, do not add them here. Point only **Mount INDI** at port 7625.
+
+A user service keeps the server up after you log out. Create `~/.config/systemd/user/indi-atcs.service`:
+
+```ini
+[Unit]
+Description=INDI server for indi_atcs_telescope
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/indiserver -p 7625 /usr/local/bin/indi_atcs_telescope
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Enable it for your user, including when you are not logged in:
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now indi-atcs.service
+loginctl enable-linger "$USER"
+```
+
+Check that the driver answered. `indi_getprop` prints one `name=value` line per element and exits 0 when it sees the device:
+
+```sh
+indi_getprop -h 127.0.0.1 -p 7625 "Astrometric ATCS.*"
+```
+
+In AMO Pointing, on **Mount_Camera Setup**, choose **Backend: INDI**. In **Mount INDI** set Host to `localhost` (or the computer's name from another machine) and Port to `7625`, click **Connect**, and choose **Astrometric ATCS**. Leave **Same Server As Mount** unchecked on the camera and dome when those drivers are still on port 7624, and set their port to 7624. Check **Same Server As Mount** only when those drivers were started on this same `indiserver`.
 
 # Installing on Windows
 
 ## Run the Installer
 
-1. Double-click `AMO-Pointing-1.5.6-windows-x86_64-setup.exe`.
-2. The installer is not code-signed, so Microsoft Defender SmartScreen may say **Windows protected your PC**. Click **More info**, check that the app is `AMO-Pointing-1.5.6-windows-x86_64-setup.exe`, and click **Run anyway**.
+1. Double-click [AMO-Pointing-1.5.7-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-windows-x86_64-setup.exe). The portable build is [amo-pointing-1.5.7-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-windows-x86_64.zip).
+2. The installer is not code-signed, so Microsoft Defender SmartScreen may say **Windows protected your PC**. Click **More info**, check that the app is `AMO-Pointing-1.5.7-windows-x86_64-setup.exe`, and click **Run anyway**.
 3. Choose **Install for me only** (no administrator rights, installs under `%LOCALAPPDATA%\Programs\AMO Pointing`) or **Install for all users** (installs under `C:\Program Files\AMO Pointing`).
 4. Optional tasks: **Create a Desktop Icon**, and **Add the install folder to the user PATH for amop-cli**.
 5. Start **AMO Pointing** from the Start menu. **User Guide (PDF)** is in the same Start menu folder.
@@ -261,7 +303,7 @@ A device that speaks Alpaca natively needs no ASCOM Remote. Enter its address an
 
 ## Plate Solvers on Windows
 
-Open **Setup → Plate Solvers**, fill in the optics or click **Read From Alpaca** once the camera is connected, and click **Install ASTAP And D50** (or the database your field needs). ASTAP and the D50 or W08 database are installed into `%LOCALAPPDATA%\astap`; no administrator rights are needed. The D80 database is distributed as an installer: the dialog downloads and launches it, and says *Launched D80 Installer — Click Detect After It Finishes.* Finish that installer, then click **Detect**. An ASTAP you installed yourself under Program Files is also found with **Detect**.
+Open **Setup → Plate Solvers…**, fill in the optics or click **Read From Alpaca** once the camera is connected, and click **Install ASTAP And D50** (or the database your field needs). ASTAP and the D50 or W08 database are installed into `%LOCALAPPDATA%\astap`; no administrator rights are needed. The D80 database is distributed as an installer: the dialog downloads and launches it, and says *Launched D80 Installer — Click Detect After It Finishes.* Finish that installer, then click **Detect**. An ASTAP you installed yourself under Program Files is also found with **Detect**.
 
 ASTAP is the recommended solver on Windows. Astrometry.net's `solve-field` is not packaged for Windows; if you have one, point **Solve-Field** at it with **Browse**.
 
@@ -304,7 +346,7 @@ To remove your settings and data as well, delete the folders listed under [Point
 # Quick Start: Your First Model
 
 1. **Connect the equipment.** On **Mount_Camera Setup**, choose the backend, enter the host and port for the mount, camera, and dome, and click **Connect** in each box. Check the site's latitude, longitude, elevation, and the mount geometry.
-2. **Set up a plate solver.** **Setup → Plate Solvers**: fill in the optics, install ASTAP and the suggested database, and wait for **Installed**.
+2. **Set up a plate solver.** **Setup → Plate Solvers…**: fill in the optics, install ASTAP and the suggested database, and wait for **Installed**.
 3. **Cool the camera.** Set the cooler target in the Camera box and click **Set**. Wait for the temperature to settle.
 4. **Clear the controller's old model, if you plan to replace it.** A new model is measured against the mount as it behaves now, including any correction the controller already applies. Write zeros or disable the controller's pointing correction before the run whose model you intend to keep.
 5. **Capture points.** On **Pointing Model**, click **New**. AMO Pointing creates a pointing file named after the mount and the date in `Documents/amo-pointing/` and switches to **Capture Points**. Choose the number of points (40 to 70 is typical), the altitude range (25° to 80° is a good start), and the solver. Leave **Sync Once Before Run** checked and click **Start**.
@@ -347,7 +389,7 @@ The choice and every host, port, device, and site setting are remembered for the
 
 ## Mount, Dome, and Camera Boxes
 
-Each box has its own **Host** and **Port**, **Connect**, **Disconnect**, and **Refresh**, a **Status** line, and a device list. In the figure the mount driver, Astrometric ATCS, runs on `stellarmate.local:7625` and the camera and dome on `stellarmate.local:7624`. Check **Same Server As Mount** in the Camera or Dome box when that device is on the mount's server; its host and port then follow the mount's.
+Each box has its own **Host** and **Port**, **Connect**, **Disconnect**, and **Refresh**, a **Status** line, and a device list. In the figure the camera and dome use the standard INDI port `7624`, and the mount is on a second server at `7625` only because that example runs the ATCS driver on its own. When the driver is on the usual server, the mount uses `7624` as well. Check **Same Server As Mount** in the Camera or Dome box when that device is on the mount's server; its host and port then follow the mount's.
 
 - **Mount:** the colored pills show the connection and **Tracking**, **Slewing**, or **Parked**. **Park** (or **Unpark** while parked) and **Stop** control the mount. **Pointing** shows the mount's RA, Dec, altitude, and azimuth.
 - **Dome (optional):** five lights on one line show **Connected**, **Idle** or **Slewing**, **Parked** or **Unparked**, the shutter (**Open**, **Closed**, **Opening**, **Closing**, or **Error**), and **Slaved** or **Unslaved**. Hold the pointer over a light to see what it shows. **Open Shutter**, **Close Shutter**, **Park** / **Unpark**, **Enable Slaving** / **Disable Slaving**, and **Stop** control the dome. Parking turns slaving off first, and **Enable Slaving** stays disabled while the dome is parked. During a capture run, AMO Pointing waits after each slew until the dome has stopped moving.
@@ -365,11 +407,13 @@ The log at the bottom of the tab records each connection and any error in full.
 
 ## ASCOM Alpaca on macOS and Linux
 
-With **Backend: ASCOM Alpaca**, an **ASCOM Alpaca** box asks for the server's **Host** and **Port** and the device numbers of the **Telescope**, **Camera**, and **Dome** on that server. **Discover** searches the local network for Alpaca servers. The Windows layout, with a separate box for each device, is described in [ASCOM and Alpaca on Windows](#ascom-and-alpaca-on-windows).
+With **Backend: ASCOM Alpaca**, Mount_Camera Setup uses the same boxes as Windows: **Mount ASCOM Alpaca**, **Dome ASCOM Alpaca**, and **Camera ASCOM Alpaca**. Each box has **Host**, **Port**, **Connect**, **Disconnect**, **Refresh**, a **Status** line, and a device list. **Discover** in the mount box searches the local network for Alpaca servers. **Same Server As Mount** in the Camera and Dome boxes keeps those devices on the mount's host and port; clear it to give a device its own host and port. The Windows setup steps are in [ASCOM and Alpaca on Windows](#ascom-and-alpaca-on-windows).
+
+**Backend: INDI** switches back to **Mount INDI**, **Dome INDI**, and **Camera INDI**, including **Same Server As Mount** and a separate camera or dome host. Hosts, ports, and devices for INDI and for Alpaca are stored separately, so switching away and back restores each set. There is no extra **ASCOM Alpaca** box beside those three.
 
 ## When the Connection Drops
 
-If an INDI server stops, crashes, or drops off the network, every box on that server shows **Disconnected**, its status reads **Disconnected: Server Lost**, and the log names the server, for example *Mount Disconnected: the connection to the INDI server at stellarmate.local:7625 was lost. Press Connect When The Server Is Back.* A server that closes its connection is noticed within about a second. One that is switched off or unplugged is noticed within about 30 seconds. Click **Connect** once the server is running again.
+If an INDI server stops, crashes, or drops off the network, every box on that server shows **Disconnected**, its status reads **Disconnected: Server Lost**, and the log names the server, for example *Mount Disconnected: the connection to the INDI server at stellarmate.local:7624 was lost. Press Connect When The Server Is Back.* A server that closes its connection is noticed within about a second. One that is switched off or unplugged is noticed within about 30 seconds. Click **Connect** once the server is running again.
 
 If the server keeps running but the driver goes away, the box shows **Device Disconnected** until the device returns.
 
@@ -377,7 +421,7 @@ An Alpaca device that is disconnected elsewhere shows **Disconnected** at the ne
 
 # Plate Solvers
 
-**Setup → Plate Solvers** sets up the optics and the two supported solvers. The Capture Points tab only chooses which solver a run uses.
+**Setup → Plate Solvers…** sets up the optics and the two supported solvers. ASTAP, its star database, and Solve-Field with its index files are installed by the buttons in that dialog. The Capture Points tab only chooses which solver a run uses.
 
 ![Plate Solvers with the optics filled in and both solvers installed](images/plate-solver.png)
 
@@ -404,9 +448,9 @@ The dialog then recommends the solver files for that field:
 
 ## Astrometry.net (Solve-Field)
 
-- **macOS:** **Install Solve-Field** runs Homebrew (`brew install astrometry-net`), then downloads the index files for your field. Homebrew must already be installed.
+- **macOS:** Open **Setup → Plate Solvers…** and click **Install Solve-Field**. The dialog installs Solve-Field and downloads the index files for your field into your user folder. Homebrew is not required for this. Once the program is present the button reads **Download Index Files** and only fetches indexes. **Detect** finds a Solve-Field that is already on the Mac, and **Browse…** points at one you choose. If the in-app install does not finish, an optional fallback is `brew install astrometry-net`, then click **Detect** and **Download Index Files**.
 - **Linux and StellarMate:** AMO Pointing does not install system packages. StellarMate already includes `solve-field`; on another distribution install its `astrometry.net` package. **Detect** finds the program, and **Download Index Files** fetches the recommended index files into AMO Pointing's solver folder.
-- **Windows:** use ASTAP.
+- **Windows:** use ASTAP. The Solve-Field box is not shown.
 
 Solve-Field shows **Installed** when the program exists and the index folder holds at least one `index-*.fits` file. A missing index for your image scale is the most common reason a solve fails.
 
@@ -423,7 +467,7 @@ Solve-Field shows **Installed** when the program exists and the index folder hol
 | **Points** | How many sky positions the grid has. 40 to 70 gives a good model; more points are never wasted. |
 | **Min Altitude**, **Max Altitude** | The altitude window. Stay above 20° to 25° to avoid refraction and obstructions, and below about 80° to 85° on an alt-az mount. |
 | **Settle** | Seconds to wait after each slew (and after the dome stops) before exposing. |
-| **Plate Solver** | **ASTAP**, **Solve-Field**, or **Simulator** (with the Simulator backend). |
+| **Plate Solver** | **ASTAP** on every platform. On Windows that is the only plate solver in the list. macOS and Linux also offer **Solve-Field** (Astrometry.net). **Simulator** is listed with the Simulator backend. |
 | **Sync Once Before Run** | Slews, exposes, solves, and syncs the mount once before the first point. That sample is not recorded. Leave it on. |
 | **Park On Completion** | Parks the mount when the grid finishes. A pause, an abort, or a failed run never parks. |
 
@@ -565,7 +609,7 @@ This tab needs an equatorial or German equatorial fit that includes MA and ME.
 
 How the coefficients reach the mount depends on the controller, not on the computer AMO Pointing runs on.
 
-- **ATCS (Astrometric Telescope Control System), with the ATCS profile.** AMO Pointing talks to the controller directly. It reads the coefficients the controller is using now, saves them as a backup, writes the new ones, reads them back to check them, and can put the backup back. It converts the fitted term names to ATCS coefficient names with the signs and scales ATCS expects. This works over INDI (a StellarMate or other Linux computer, or a Mac reaching one) and over ASCOM Alpaca (Windows with the Astrometric Maestro driver).
+- **ATCS, with the ATCS profile.** AMO Pointing talks to the controller directly. It reads the coefficients the controller is using now, saves them as a backup, writes the new ones, reads them back to check them, and can put the backup back. It converts the fitted term names to ATCS coefficient names with the signs and scales ATCS expects. This works over INDI (a StellarMate or other Linux computer, or a Mac reaching one) and over ASCOM Alpaca (Windows with the Astrometric Maestro driver).
 - **Every other mount, with the Generic profile.** ASCOM and Alpaca (`ITelescopeV3`) have no standard way to read or write a pointing model, and neither does INDI. AMO Pointing still drives any ASCOM, Alpaca, or INDI mount for the capture run (slewing, imaging, and plate solving) and fits the model the same way. **Export** then writes the fitted coefficients to a file with their sign convention, and you enter or load them in the mount's own controller software. When an INDI driver publishes a pointing-coefficient property, AMO Pointing can write to it directly instead (see [Other Mounts](#other-mounts)).
 
 | | ATCS over INDI | ATCS over ASCOM Alpaca | Other mount over INDI | Other mount over ASCOM Alpaca |
@@ -639,7 +683,7 @@ Frequency is an unsigned value with two decimals, from 1.00 to 20.00. Magnitude 
 
 ## ATCS Over INDI
 
-On macOS and Linux, and on a StellarMate, choose **Backend: INDI** and connect the ATCS mount driver (on StellarMate usually port 7625). With the **ATCS** profile, AMO Pointing reads the driver's `ATCS_PM_CURRENT` number property for the Preview and the backup. When the driver publishes `ATCS_PM_CURRENT` as writable, the new values are sent directly to it and read back from it, which works over any network connection, including a Mac or laptop reaching a StellarMate. With a driver whose `ATCS_PM_CURRENT` is read-only, AMO Pointing instead writes an ATCS pointing file and asks the driver to load it (`ATCS_POINTING_FILE` and `ATCS_POINTING_FILE_ACTION`), so AMO Pointing must run on the same computer as the INDI server in that case.
+On macOS and Linux, and on a StellarMate, choose **Backend: INDI** and connect the ATCS mount driver on port 7624, or on the port of its own server when you [run that driver yourself](#the-atcs-indi-driver-on-its-own). With the **ATCS** profile, AMO Pointing reads the driver's `ATCS_PM_CURRENT` number property for the Preview and the backup. When the driver publishes `ATCS_PM_CURRENT` as writable, the new values are sent directly to it and read back from it, which works over any network connection, including a Mac or laptop reaching a StellarMate. With a driver whose `ATCS_PM_CURRENT` is read-only, AMO Pointing instead writes an ATCS pointing file and asks the driver to load it (`ATCS_POINTING_FILE` and `ATCS_POINTING_FILE_ACTION`), so AMO Pointing must run on the same computer as the INDI server in that case.
 
 ## ATCS Over ASCOM Alpaca
 
@@ -740,7 +784,7 @@ Exit codes: 0 success, 1 usage error, 2 unreadable file or failed connection, 3 
 
 ## Examples
 
-Capture 69 points with the mount and camera on separate INDI servers:
+Capture 69 points. Port 7624 is the standard INDI port. This example uses 7625 only because the mount driver is on its own server; use 7624 for the mount as well when it shares the camera's server:
 
 ```sh
 amop-cli live --latitude 49.5 --longitude -119.2 --backend indi \
@@ -764,9 +808,9 @@ Preview the ATCS write, then send it:
 
 ```sh
 amop-cli write tonight.apdat --profile atcs \
-    --host stellarmate.local --port 7625 --device "Astrometric ATCS"
+    --host stellarmate.local --port 7624 --device "Astrometric ATCS"
 amop-cli write tonight.apdat --profile atcs \
-    --host stellarmate.local --port 7625 --device "Astrometric ATCS" --yes
+    --host stellarmate.local --port 7624 --device "Astrometric ATCS" --yes
 ```
 
 The same write over ASCOM Alpaca (on Windows, or to a Windows computer):
@@ -780,7 +824,7 @@ Send the latest backup back to the controller:
 
 ```sh
 amop-cli revert --profile atcs \
-    --host stellarmate.local --port 7625 --device "Astrometric ATCS" --yes
+    --host stellarmate.local --port 7624 --device "Astrometric ATCS" --yes
 ```
 
 ## Common Options
@@ -837,7 +881,7 @@ A pointing file (`.apdat`) is plain text: the line `APDAT 1`, a header of `key: 
 
 ## Connecting
 
-**Connect fails with "could not connect to the INDI server".** Check that the INDI server is running (start the equipment profile on the StellarMate), that the host and port are right, and that no firewall blocks TCP 7624 or 7625. Test from a terminal with `nc -vz stellarmate.local 7624`.
+**Connect fails with "could not connect to the INDI server".** Check that the INDI server is running (start the equipment profile on the StellarMate), that the host and port are right, and that no firewall blocks TCP 7624. If the ATCS driver is on its own server, allow that port too. Test from a terminal with `nc -vz stellarmate.local 7624`.
 
 **`stellarmate.local` is not found.** Your network may not pass `.local` names. Use the StellarMate's IP address from your router, or its Tailscale name.
 
@@ -859,7 +903,7 @@ A pointing file (`.apdat`) is plain text: the line `APDAT 1`, a header of `key: 
 
 ## Plate Solving
 
-**Solver Ready never appears.** Open **Setup → Plate Solvers**. ASTAP needs the program and a database matching **ASTAP Database**; Solve-Field needs the program and at least one index file. Click **Detect** and wait for **Installed**.
+**Solver Ready never appears.** Open **Setup → Plate Solvers…**. ASTAP needs the program and a database matching **ASTAP Database**; Solve-Field needs the program and at least one index file. Click **Detect** and wait for **Installed**.
 
 **Every solve fails.** Check the optics first: a wrong focal length or pixel size is the most common cause. Then check focus, exposure (stars should be visible but not saturated), and that the database or index files match the field the dialog shows. ASTAP's own message (for example *No solution found*) is in the capture log.
 
