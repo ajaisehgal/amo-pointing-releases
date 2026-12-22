@@ -1,0 +1,18 @@
+Copyright (c) 2026 Ajai Sehgal. All rights reserved.
+
+AMO Pointing and its documentation are proprietary to Ajai Sehgal.
+
+Permission is granted to use this software for personal, non-commercial
+observatory use. Commercial use, and redistribution of the software or of
+these installers, is prohibited without written permission from Ajai Sehgal.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Qt 6 and the INDI client library are dynamically linked and remain under the
+GNU Lesser General Public License. See THIRD_PARTY_NOTICES.md for those
+libraries, their versions, and where to obtain their source code.
