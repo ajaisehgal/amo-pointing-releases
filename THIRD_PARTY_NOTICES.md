@@ -1,4 +1,4 @@
-# AMO Pointing 1.5.7 — Third-Party Notices
+# AMO Pointing 1.5.9 — Third-Party Notices
 
 AMO Pointing is copyright © 2026 Ajai Sehgal. All rights reserved. AMO Pointing itself is proprietary software.
 
@@ -8,8 +8,8 @@ The AMO Pointing installers also contain open-source components. Those component
 
 | Component | License | macOS | Linux | Windows |
 | --- | --- | --- | --- | --- |
-| Qt 6 | LGPL-3.0 | 6.8.3, bundled | 6.4.2, bundled | 6.8.3, bundled |
-| FFmpeg (used by Qt Multimedia) | LGPL-2.1-or-later | Bundled (Qt's build) | Not bundled; the system's FFmpeg is used | Bundled (Qt's build) |
+| Qt 6 | LGPL-3.0 | 6.12.1, bundled | 6.12.1, bundled | 6.12.1, bundled |
+| FFmpeg (used by Qt Multimedia) | LGPL-2.1-or-later | Bundled (Qt's LGPL build) | Bundled (Qt's LGPL build) | Bundled (Qt's LGPL build) |
 | INDI client library (libindiclient) | LGPL-2.1-or-later | 2.1.6, bundled | 1.9.9, bundled | Not used |
 | libnova | LGPL-2.0-or-later | 0.16 (git `edbf65a`), bundled | 0.16, bundled | Not used |
 | Linux support libraries | Various (see below) | — | Bundled | — |
@@ -40,8 +40,8 @@ The libraries are used without modification. Their complete source code is avail
 
 - **License:** GNU Lesser General Public License version 3 (LGPL-3.0). <https://www.gnu.org/licenses/lgpl-3.0.html>
 - **Copyright:** The Qt Company Ltd. and other contributors.
-- **Modules used:** Qt Core, Qt GUI, Qt Widgets, Qt Network, Qt Multimedia, Qt Multimedia Widgets, Qt D-Bus (Linux), and the platform, image-format, TLS, and multimedia plugins.
-- **Source:** <https://download.qt.io/archive/qt/> (Qt 6.8.3 and Qt 6.4.2). The Linux build uses Ubuntu 24.04's Qt 6.4.2 packages; their source is at <https://launchpad.net/ubuntu/+source/qt6-base>.
+- **Modules used:** Qt Core, Qt GUI, Qt Widgets, Qt Network, Qt Multimedia, Qt Multimedia Widgets, Qt D-Bus (Linux), and the platform, image-format, TLS, and multimedia plugins. The Linux FFmpeg plugin also links Qt Quick and Qt Qml, so those libraries are in the Linux bundle.
+- **Source:** <https://download.qt.io/archive/qt/> (Qt 6.12.1). macOS uses the universal clang_64 build, Windows the MSVC 2022 64-bit build, Linux x86_64 the RHEL 9.6 gcc_64 build, and Linux aarch64 the Ubuntu 24.04 gcc_arm64 build.
 - Qt itself contains third-party code (for example HarfBuzz, FreeType, libpng, PCRE2, zlib, double-conversion, and md4c) under permissive licenses. Those notices are listed at <https://doc.qt.io/qt-6/licenses-used-in-qt.html>.
 
 ## FFmpeg
@@ -49,8 +49,7 @@ The libraries are used without modification. Their complete source code is avail
 - **License:** GNU Lesser General Public License version 2.1 or later (LGPL-2.1-or-later). <https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html>
 - **Copyright:** The FFmpeg developers.
 - **Use:** video playback for Live View on the Observatory Camera tab, loaded by Qt Multimedia's FFmpeg plugin.
-- **macOS and Windows:** the FFmpeg libraries distributed by The Qt Company with Qt 6.8.3, built in an LGPL-only configuration. Source: <https://ffmpeg.org/download.html> and <https://download.qt.io/>.
-- **Linux:** FFmpeg is not included. Qt's plugin uses the FFmpeg libraries installed on the system.
+- **macOS, Windows, and Linux:** the FFmpeg libraries distributed by The Qt Company with Qt 6.12.1, built in an LGPL-only configuration (`libavcodec` 63, `libavformat` 63, `libavutil` 61, `libswresample` 7, `libswscale` 10). Source: <https://ffmpeg.org/download.html> and <https://download.qt.io/>. A distribution FFmpeg, which may link GPL encoders, is not shipped.
 
 ## INDI Client Library
 
@@ -68,11 +67,11 @@ The libraries are used without modification. Their complete source code is avail
 
 ## Linux Support Libraries
 
-The Linux bundle includes, unmodified and as separate shared libraries, the libraries from Ubuntu 24.04 that Qt and the INDI client library need and that are not part of every Linux system. They include ICU, GLib, HarfBuzz, FreeType, Graphite2, libpng, libjpeg-turbo, PCRE2, double-conversion, md4c, zlib, zstd, xz (liblzma), LZ4, bzip2, Brotli, libffi, expat, GnuTLS, Nettle, GMP, libtasn1, p11-kit, libidn2, libunistring, libpsl, nghttp2, libcurl, libssh, librtmp, Kerberos (MIT krb5), OpenLDAP, Cyrus SASL, libgcrypt, libgpg-error, PulseAudio client, libsndfile, FLAC, Ogg, Vorbis, Opus, LAME, mpg123, libproxy, Duktape, libb2, D-Bus, systemd (libsystemd), AppArmor, SELinux, libcap, util-linux (libblkid, libmount, libuuid), keyutils, e2fsprogs (libcom_err), libbsd, libmd, libasyncns, and GCC's OpenMP runtime.
+The Linux bundle includes, unmodified and as separate shared libraries, Qt 6.12.1, the LGPL FFmpeg from that Qt build, and the other non-glibc libraries that Qt and the INDI client library need in order to load. The exact files are listed in `<install folder>/lib/`. `<install folder>/lib/LGPL-NOTICES.txt` summarizes the replacement rights.
 
-These libraries are distributed under their own licenses, including the LGPL (2.1 and 3), the GPL with linking exceptions (GCC runtime), MIT, BSD, zlib, Apache-2.0, ICU, FreeType, and the Unicode license. The exact library files are listed in `<install folder>/lib/`, and `<install folder>/lib/LGPL-NOTICES.txt` summarizes the replacement rights. The license and source of each one is available from Ubuntu at <https://packages.ubuntu.com/noble/> and <https://launchpad.net/ubuntu/noble>.
+Those libraries are distributed under their own licenses, including the LGPL (2.1 and 3), the GPL with linking exceptions (GCC runtime), MIT, BSD, zlib, Apache-2.0, ICU, FreeType, and the Unicode license. Libraries taken from the Ubuntu 24.04 build machine have source at <https://packages.ubuntu.com/noble/> and <https://launchpad.net/ubuntu/noble>. Qt and its LGPL FFmpeg have source at <https://download.qt.io/archive/qt/>.
 
-fontconfig, OpenSSL, FFmpeg, glibc, and the X11 or Wayland libraries are not bundled; the system's copies are used.
+fontconfig, OpenSSL, glibc, and the X11 or Wayland libraries are not bundled; the system's copies are used. A distribution FFmpeg is not bundled.
 
 ## Eigen
 

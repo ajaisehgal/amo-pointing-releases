@@ -22,8 +22,8 @@ Files are on the [latest release](https://github.com/ajaisehgal/amo-pointing-rel
 | --- | --- |
 | Mac with Apple silicon (M1 and later) | [AMO-Pointing-1.5.9-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-arm64.pkg) |
 | Mac with an Intel processor | [AMO-Pointing-1.5.9-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-x86_64.pkg) |
-| StellarMate X and other x86_64 Linux | [amo-pointing-1.5.9-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run) |
-| Raspberry Pi-based StellarMate and other aarch64 Linux | [amo-pointing-1.5.9-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) |
+| Ubuntu, Debian, and StellarMate OS (x86_64) | [amo-pointing_1.5.9_amd64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_amd64.deb) |
+| Raspberry Pi and other ARM64 Linux | [amo-pointing_1.5.9_arm64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_arm64.deb) |
 | Windows 10 and 11 (64-bit) | [AMO-Pointing-1.5.9-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-windows-x86_64-setup.exe) or the portable [amo-pointing-1.5.9-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-windows-x86_64.zip) |
 
 Each installer is self-contained: it includes everything AMO Pointing needs, this documentation as a PDF, and the third-party license notices.
@@ -31,7 +31,7 @@ Each installer is self-contained: it includes everything AMO Pointing needs, thi
 ## Install
 
 - **macOS 12 or later:** open the `.pkg`. The first time, macOS asks you to allow it in **System Settings → Privacy & Security → Open Anyway**. [Details](AMO-Pointing-User-Guide.md#installing-on-macos)
-- **Linux and StellarMate:** `chmod +x amo-pointing-1.5.9-linux-x86_64.run && ./amo-pointing-1.5.9-linux-x86_64.run` as your normal user (no `sudo`). [Details](AMO-Pointing-User-Guide.md#installing-on-linux-and-stellarmate)
+- **Linux and StellarMate:** `sudo apt install ./amo-pointing_1.5.9_amd64.deb` on Ubuntu, Debian, and StellarMate OS (x86_64). A Raspberry Pi uses `amo-pointing_1.5.9_arm64.deb`. The `.run` file is for a custom directory or a distribution that does not use `apt`, and it checks the processor before it installs. [Details](AMO-Pointing-User-Guide.md#installing-on-linux-and-stellarmate)
 - **Windows:** run the `setup.exe`. If SmartScreen appears, click **More info → Run anyway**. [Details](AMO-Pointing-User-Guide.md#installing-on-windows)
 
 ## Documentation

@@ -271,7 +271,7 @@ through Qt Multimedia's FFmpeg backend, with the access token in `?token=`
 native size, which the log records once the video starts. Subtitle tracks
 are turned off. A build without Qt Multimedia offers Snapshot only.
 `amop --check-live-view` prints whether Qt Multimedia's media plugin loads
-(for example `Live View: Ready (Qt 6.8.3 Multimedia, ffmpeg Backend, …)`)
+(for example `Live View: Ready (Qt 6.12.1 Multimedia, ffmpeg Backend, …)`)
 and exits 1 when it does not; CI and the packaging scripts run it. When the
 stream drops or fails (Ring ends each live session after a while, 30 s on
 battery cameras), Auto-Reconnect, on by default, opens the next session at
@@ -335,7 +335,7 @@ the program starts.
 
 ## About
 
-Help → About AMO Pointing… shows AMO Pointing 1.5.6, the copyright
+Help → About AMO Pointing… shows AMO Pointing 1.5.9, the copyright
 `Copyright © 2026 Ajai Sehgal. All rights reserved.`, and a License &
 Third-Party Notices section. The notices name ASTAP (MPL-2.0, Han Kleijn) and
 Solve-Field (Astrometry.net, GPLv3 or later and a 3-clause BSD license) as
