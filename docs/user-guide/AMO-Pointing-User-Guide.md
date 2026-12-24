@@ -1,4 +1,4 @@
-# AMO Pointing 1.5.8 User Guide
+# AMO Pointing 1.5.9 User Guide
 
 AMO Pointing builds a pointing model for your telescope. It slews the mount around the sky, takes a short exposure at each point, plate-solves the image, and records where the mount thought it was against where it really was. It then fits a pointing model to those samples, shows how good the fit is, and can write the coefficients to the mount controller, with a backup and a confirmation before anything is sent.
 
@@ -71,15 +71,15 @@ AMO Pointing is a network client. It opens no listening ports of its own. Allow 
 
 # Downloads
 
-Version 1.5.8 is on the [latest AMO Pointing release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest). The `.pkg`, `.run`, and `setup.exe` files are the installers. The `.zip` is the portable Windows build. [SHA256SUMS.txt](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/SHA256SUMS.txt) lists the checksum of each file.
+Version 1.5.9 is on the [latest AMO Pointing release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest). The `.pkg`, `.run`, and `setup.exe` files are the installers. The `.zip` is the portable Windows build. [SHA256SUMS.txt](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/SHA256SUMS.txt) lists the checksum of each file.
 
 | Computer | File |
 | --- | --- |
-| Mac with Apple silicon (M1 and later) | [AMO-Pointing-1.5.8-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-macos-arm64.pkg) |
-| Mac with an Intel processor | [AMO-Pointing-1.5.8-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-macos-x86_64.pkg) |
-| StellarMate X and other x86_64 Linux | [amo-pointing-1.5.8-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-linux-x86_64.run) |
-| Raspberry Pi-based StellarMate and other aarch64 Linux | [amo-pointing-1.5.8-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-linux-aarch64.run) |
-| Windows 10 or 11, 64-bit | [AMO-Pointing-1.5.8-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-windows-x86_64-setup.exe) or the portable [amo-pointing-1.5.8-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-windows-x86_64.zip) |
+| Mac with Apple silicon (M1 and later) | [AMO-Pointing-1.5.9-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-arm64.pkg) |
+| Mac with an Intel processor | [AMO-Pointing-1.5.9-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-x86_64.pkg) |
+| StellarMate X and other x86_64 Linux | [amo-pointing-1.5.9-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run) |
+| Raspberry Pi-based StellarMate and other aarch64 Linux | [amo-pointing-1.5.9-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) |
+| Windows 10 or 11, 64-bit | [AMO-Pointing-1.5.9-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-windows-x86_64-setup.exe) or the portable [amo-pointing-1.5.9-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-windows-x86_64.zip) |
 
 On a Mac, **Apple menu → About This Mac** shows **Chip: Apple M…** for Apple silicon or **Processor: Intel** for Intel. On Linux, `uname -m` prints `x86_64` or `aarch64`.
 
@@ -89,9 +89,9 @@ Every installer contains this guide as `AMO-Pointing-User-Guide.pdf` and the lic
 
 ## Run the Installer
 
-1. Double-click [AMO-Pointing-1.5.8-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-macos-arm64.pkg) (or [AMO-Pointing-1.5.8-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-macos-x86_64.pkg) on an Intel Mac).
+1. Double-click [AMO-Pointing-1.5.9-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-arm64.pkg) (or [AMO-Pointing-1.5.9-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-x86_64.pkg) on an Intel Mac).
 2. The package is not notarized by Apple, so macOS stops it the first time:
-   - **macOS 15 Sequoia and later:** macOS says the package "cannot be opened". Click **Done**, open **System Settings → Privacy & Security**, scroll to the message about `AMO-Pointing-1.5.8-macos-…pkg`, and click **Open Anyway**. Enter your password, then click **Open Anyway** again.
+   - **macOS 15 Sequoia and later:** macOS says the package "cannot be opened". Click **Done**, open **System Settings → Privacy & Security**, scroll to the message about `AMO-Pointing-1.5.9-macos-…pkg`, and click **Open Anyway**. Enter your password, then click **Open Anyway** again.
    - **macOS 12 to 14:** Control-click (or right-click) the package in Finder, choose **Open**, then click **Open** in the dialog.
 3. Follow the installer. It asks for an administrator password because it installs into `/Applications`.
 4. Open **AMO Pointing** from Launchpad or the Applications folder.
@@ -113,7 +113,7 @@ amop-cli version
 /Applications/AMOPointing.app/Contents/MacOS/amop --check-live-view
 ```
 
-The first prints `AMO Pointing 1.5.8`. The second prints `Live View: Ready (...)`.
+The first prints `AMO Pointing 1.5.9`. The second prints `Live View: Ready (...)`.
 
 ## First-Time Setup on macOS
 
@@ -139,15 +139,15 @@ The bundle carries its own Qt 6.12.1, the LGPL FFmpeg libraries from that Qt bui
 
 ## Install on StellarMate
 
-Download the installer on the StellarMate desktop (a monitor, VNC, or StellarMate Web). In a browser, open the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest) and save [amo-pointing-1.5.8-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-linux-x86_64.run). A Raspberry Pi-based StellarMate uses [amo-pointing-1.5.8-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-linux-aarch64.run) instead. SSH is not required, and do not use `sudo`.
+Download the installer on the StellarMate desktop (a monitor, VNC, or StellarMate Web). In a browser, open the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest) and save [amo-pointing-1.5.9-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run). A Raspberry Pi-based StellarMate uses [amo-pointing-1.5.9-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) instead. SSH is not required, and do not use `sudo`.
 
 Open a terminal and run:
 
 ```sh
-sh ~/Downloads/amo-pointing-1.5.8-linux-x86_64.run
+sh ~/Downloads/amo-pointing-1.5.9-linux-x86_64.run
 ```
 
-On a Raspberry Pi, run `sh ~/Downloads/amo-pointing-1.5.8-linux-aarch64.run`.
+On a Raspberry Pi, run `sh ~/Downloads/amo-pointing-1.5.9-linux-aarch64.run`.
 
 StellarMate's system disk is read-only and is replaced by StellarMate updates. The installer sees that disk and installs onto `/run/media/stellarmate/Data/opt/amo-pointing`, which survives those updates. It also adds **AMO Pointing** to the desktop menu, in the Science or Education section, and prints the folder and version it installed.
 
@@ -159,13 +159,13 @@ AMO Pointing runs on Ubuntu 24.04 or later, Raspberry Pi OS Trixie 64-bit, Arch 
 
 Download the installer in a browser on that computer from the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest):
 
-- [amo-pointing-1.5.8-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-linux-x86_64.run) for Ubuntu and other x86_64 systems, including StellarMate X
-- [amo-pointing-1.5.8-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-linux-aarch64.run) for Raspberry Pi OS Trixie 64-bit and other aarch64 systems
+- [amo-pointing-1.5.9-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run) for Ubuntu and other x86_64 systems, including StellarMate X
+- [amo-pointing-1.5.9-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) for Raspberry Pi OS Trixie 64-bit and other aarch64 systems
 
 Then, with no `sudo`:
 
 ```sh
-sh ~/Downloads/amo-pointing-1.5.8-linux-<arch>.run
+sh ~/Downloads/amo-pointing-1.5.9-linux-<arch>.run
 ```
 
 Replace `<arch>` with `x86_64` or `aarch64`. `uname -m` prints which one you have. Public releases ship these `.run` installers only.
@@ -274,8 +274,8 @@ In AMO Pointing, on **Mount_Camera Setup**, choose **Backend: INDI**. In **Mount
 
 ## Run the Installer
 
-1. Double-click [AMO-Pointing-1.5.8-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-windows-x86_64-setup.exe). The portable build is [amo-pointing-1.5.8-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-windows-x86_64.zip).
-2. The installer is not code-signed, so Microsoft Defender SmartScreen may say **Windows protected your PC**. Click **More info**, check that the app is `AMO-Pointing-1.5.8-windows-x86_64-setup.exe`, and click **Run anyway**.
+1. Double-click [AMO-Pointing-1.5.9-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-windows-x86_64-setup.exe). The portable build is [amo-pointing-1.5.9-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-windows-x86_64.zip).
+2. The installer is not code-signed, so Microsoft Defender SmartScreen may say **Windows protected your PC**. Click **More info**, check that the app is `AMO-Pointing-1.5.9-windows-x86_64-setup.exe`, and click **Run anyway**.
 3. Choose **Install for me only** (no administrator rights, installs under `%LOCALAPPDATA%\Programs\AMO Pointing`) or **Install for all users** (installs under `C:\Program Files\AMO Pointing`).
 4. Optional tasks: **Create a Desktop Icon**, and **Add the install folder to the user PATH for amop-cli**.
 5. Start **AMO Pointing** from the Start menu. **User Guide (PDF)** is in the same Start menu folder.
@@ -345,7 +345,7 @@ To remove your settings and data as well, delete the folders listed under [Point
 
 # Quick Start: Your First Model
 
-1. **Connect the equipment.** On **Mount_Camera Setup**, choose the backend, enter the host and port for the mount, camera, and dome, and click **Connect** in each box. Check the site's latitude, longitude, elevation, and the mount geometry. For a mount driver that exposes `ATCS_UT1.OFFSET` (Astrometric ATCS today), **Sync UT1-UTC On Connect** is on and writes today's IERS value when the mount connects. A driver without that property is left unchanged. See [UT1-UTC](#ut1-utc).
+1. **Connect the equipment.** On **Mount_Camera Setup**, choose the backend, enter the host and port for the mount, camera, and dome, and click **Connect** in each box. Check the site's latitude, longitude, elevation, and the mount geometry. For an Astrometric ATCS mount, **Sync UT1-UTC On Connect** is on and writes today's IERS value when the mount connects, over INDI or over ASCOM Alpaca. A mount that cannot take the offset is left unchanged. See [UT1-UTC](#ut1-utc).
 2. **Set up a plate solver.** **Setup → Plate Solvers…**: fill in the optics, install ASTAP and the suggested database, and wait for **Installed**.
 3. **Cool the camera.** Set the cooler target in the Camera box and click **Set**. Wait for the temperature to settle.
 4. **Clear the controller's old model, if you plan to replace it.** A new model is measured against the mount as it behaves now, including any correction the controller already applies. Write zeros or disable the controller's pointing correction before the run whose model you intend to keep.
@@ -403,15 +403,24 @@ The log at the bottom of the tab records each connection and any error in full.
 
 ## UT1-UTC
 
-**Sync UT1-UTC On Connect** writes today's UT1-UTC from IERS Bulletin A into a mount driver that exposes it. The driver that does this today is **Astrometric ATCS**. The value lives at `ATCS_UT1.OFFSET`: INDI property `ATCS_UT1`, element `OFFSET`, labeled UT1-UTC, in seconds from -1 to +1. The checkbox and the **UT1-UTC** line, with **Refresh** and **Apply**, are in **Site And Geometry**. The checkbox is on the first time you run AMO Pointing, and the choice is saved with the other site settings. A failure here leaves the connection up.
+**Sync UT1-UTC On Connect** writes today's UT1-UTC from IERS Bulletin A into an Astrometric ATCS mount. The value is seconds, from -1 to +1, rounded to 0.001 s. The checkbox and the **UT1-UTC** line, with **Refresh** and **Apply**, are in **Site And Geometry**. The checkbox is on the first time you run AMO Pointing, and the choice is saved with the other site settings. A failure here leaves the connection up.
 
-AMO Pointing looks only for `ATCS_UT1.OFFSET`. A driver that publishes it gets the write described below. Astrometric ATCS is that driver today. A driver that does not publish it, including one that keeps a UT1-UTC number under another property name, is left exactly as it was: the line says **Mount Has No UT1-UTC**, nothing is sent, and the mount stays connected. **ASCOM Alpaca** is not written either; **Apply** then says **Needs An INDI Mount**.
+On **INDI**, the value is the property `ATCS_UT1`, element `OFFSET` (`ATCS_UT1.OFFSET`). On **ASCOM Alpaca**, including Windows, where Alpaca is the live backend, AMO Pointing uses the same ATCL commands Astrometric Maestro accepts through ASCOM `CommandString`. `TGo1` reads the offset. `TSo1` writes it: the setter, a signed three-decimal number, and the unit, for example `TSo1-0.114sec`. The driver frames that as `!TSo1-0.114sec;` when Raw is false.
 
-The number comes from [IERS Bulletin A](https://datacenter.iers.org/data/latestVersion/bulletinA.txt). AMO Pointing saves that file as `cache/bulletinA.txt` in its application-data folder. The folders are in [Where AMO Pointing Keeps Its Files](#where-amo-pointing-keeps-its-files). The check runs when the window opens.
+A mount that cannot take this offset is left as it is. On INDI that is a driver with no `ATCS_UT1.OFFSET`. On Alpaca that is a driver that does not implement `CommandString` (Alpaca error 1024, Not Implemented), or that answers `TGo1` with an error or with a reply that is not an ATCL offset. The line says **Mount Has No UT1-UTC**, nothing is sent, and the mount stays connected. If that mount has a UT1-UTC or DUT1 setting in its own controller or driver software, read the Bulletin A value on the **UT1-UTC** line and enter that number there yourself.
 
-A saved copy younger than 7 days is used, and nothing is downloaded. A missing copy, or one that is 7 days old or older, is downloaded again. The download waits up to 15 seconds. **Refresh** downloads again even when the saved copy is still fresh. A download that succeeds replaces the saved copy. A download that fails, times out, or is not a bulletin leaves the saved copy where it is, including its prediction rows, so a later date can still be read from it.
+The number comes from IERS Bulletin A at [https://datacenter.iers.org/data/latestVersion/bulletinA.txt](https://datacenter.iers.org/data/latestVersion/bulletinA.txt). The International Earth Rotation and Reference Systems Service publishes that file every Thursday from the US Naval Observatory (USNO / IERS). The file has two tables. **Rapid Service** holds the measured UT1-UTC values for the week leading up to publication. **Predictions** holds 365 days of daily official IERS forecasts. AMO Pointing saves the file as `cache/bulletinA.txt` in its application-data folder. The folders are in [Where AMO Pointing Keeps Its Files](#where-amo-pointing-keeps-its-files). The check runs when the window opens.
 
-Today's value is the row for today's date in UTC. A Rapid Service row for that date is used when the bulletin has one. Otherwise the Predictions row for that date is used. The number is rounded to the nearest 0.001 s, the step ATCS stores. The **UT1-UTC** line shows that number, **Rapid Service** or **Predictions**, and when the bulletin was read. Hold the pointer over the line to see the UTC date.
+Today's value is the row for today's date in UTC. AMO Pointing uses the **Rapid Service** row for that date when the bulletin has one, and the **Predictions** row otherwise. The number is rounded to the nearest 0.001 s, the step ATCS stores. The **UT1-UTC** line shows that number, **Rapid Service** or **Predictions**, and when the bulletin was read. Hold the pointer over the line to see the UTC date.
+
+A saved copy younger than 7 days is used, and nothing is downloaded. A missing copy, or one that is 7 days old or older, is downloaded again from the address above. The download waits up to 15 seconds. **Refresh** downloads again even when the saved copy is still fresh. A download that succeeds replaces the saved copy.
+
+An observatory with no internet keeps working from the last file that did download. When a download fails, times out, or is not a bulletin, AMO Pointing keeps that saved copy, including its Predictions rows, and looks up today's UTC date in it. A Rapid Service row for today is still preferred while that week is in the file. Afterward today's row comes from the Predictions table, so the offset can keep updating for as long as the saved bulletin still lists today: up to a full year of those daily forecasts, with no further internet access. The line starts with **Offline**, and the log says *Bulletin A was not downloaded. Using the cached copy.*
+
+Two cases write nothing. The mount stays connected, and it keeps whatever UT1-UTC value the controller already holds:
+
+- The computer has never downloaded Bulletin A. The download times out after 15 seconds. The line says **Bulletin Unavailable**, and the log says *Bulletin A is unavailable.*
+- A saved bulletin is on disk, but it no longer has a row for today's UTC date. That is what a cache older than about a year becomes, once its Predictions table has run out. The line says **No UT1-UTC For Today**.
 
 | What You See | Meaning |
 | --- | --- |
@@ -422,17 +431,17 @@ Today's value is the row for today's date in UTC. A Rapid Service row for that d
 | `-0.114 s · Rapid Service · Fetched Just Now` | A download just finished. The number on your screen is today's value. |
 | `-0.114 s · Predictions · Cached 2 Days Ago` | The saved copy is in use. The age reads **Cached Today**, **Cached 1 Day Ago**, or **Cached N Days Ago**. |
 | `Offline · -0.114 s · Rapid Service · Cached 30 Days Ago` | A download was tried and the older saved copy is in use. The log says *Bulletin A was not downloaded. Using the cached copy.* |
+| `Offline · -0.114 s · Predictions · Cached 40 Days Ago` | The saved copy's Rapid Service week has passed. Today's row is a Predictions forecast. |
 
-When an INDI mount that exposes `ATCS_UT1.OFFSET` connects, and **Sync UT1-UTC On Connect** is checked, AMO Pointing writes the rounded value to that element. The same write runs when you pick another such device on a server that is already connected, and again when a new bulletin changes the rounded value while that mount is connected. If today's value is not known yet and the bulletin is still downloading, the write waits for it. A device with no `ATCS_UT1.OFFSET` is skipped, as above.
+When an ATCS mount connects and **Sync UT1-UTC On Connect** is checked, AMO Pointing writes the rounded value. On INDI that write is `ATCS_UT1.OFFSET`. On ASCOM Alpaca it is `TSo1`. The same write runs when you pick another such INDI device on a server that is already connected, when an Alpaca mount connects, and again when a new bulletin changes the rounded value while that mount is connected. If today's value is not known yet and the bulletin is still downloading, the write waits for it.
 
 On connect, a value the controller already holds is left as it is. Both numbers are rounded to 0.001 s first, and a difference smaller than 0.0005 s is not written. **Apply** sends the value on the line anyway: it sends when the checkbox is off, and it sends when the controller already has that value. A successful write adds **Sent** on the line and logs *UT1-UTC Sent.*
 
 The write is skipped, and the mount stays connected, in these cases:
 
 - The checkbox is off. **Apply** still sends the value on the line.
-- The backend is **ASCOM Alpaca**. Automatic sync does nothing. **Apply** says **Needs An INDI Mount**.
 - The mount is not connected. **Apply** says **Connect The Mount**.
-- The driver does not expose `ATCS_UT1.OFFSET`. The line says **Mount Has No UT1-UTC**, and the mount is unchanged.
+- The INDI driver has no `ATCS_UT1.OFFSET`, or the Alpaca mount does not implement `CommandString` or does not answer `TGo1` with an ATCL offset. The line says **Mount Has No UT1-UTC**, and the mount is unchanged. If the mount keeps UT1-UTC or DUT1 in its own software, copy the number from the line into that setting.
 - There is no value for today. **Apply** says **No Bulletin Yet** or **No UT1-UTC For Today**.
 - The rounded value is outside -1 to +1 s. The line says **Out Of Range**.
 - The controller rejects the write. The line says **Not Written**, and the log shows the driver's message.
@@ -931,7 +940,7 @@ A pointing file (`.apdat`) is plain text: the line `APDAT 1`, a header of `key: 
 
 **The UT1-UTC line says "Bulletin Unavailable" or starts with "Offline".** AMO Pointing downloads Bulletin A from `datacenter.iers.org` on port 443. **Offline** means the last saved bulletin is still in use. **Bulletin Unavailable** means that download failed and there is no saved copy. Click **Refresh** once the computer can reach the site. See [UT1-UTC](#ut1-utc).
 
-**UT1-UTC was not written.** The automatic write runs for a connected INDI driver that exposes `ATCS_UT1.OFFSET`. Astrometric ATCS is the driver that does this today. **Sync UT1-UTC On Connect** has to be checked. **Apply** sends the value on the line. A connect leaves a value that is already the same 0.001 s. **Mount Has No UT1-UTC** means this driver does not expose that property, and the mount is unchanged. The connection stays up either way.
+**UT1-UTC was not written.** The automatic write runs for a connected Astrometric ATCS mount: INDI through `ATCS_UT1.OFFSET`, or ASCOM Alpaca through ATCL `TGo1` and `TSo1`. **Sync UT1-UTC On Connect** has to be checked. **Apply** sends the value on the line. A connect leaves a value that is already the same 0.001 s. **Mount Has No UT1-UTC** means this mount cannot take that offset, and the mount is unchanged. If it has a UT1-UTC or DUT1 setting of its own, type the number from the line into that setting. **Bulletin Unavailable** means this computer has no saved Bulletin A. **No UT1-UTC For Today** means the saved file no longer lists today's UTC date. The connection stays up either way, with the offset the controller already holds. See [UT1-UTC](#ut1-utc).
 
 **A box shows "Device Disconnected".** The server is running but the driver disconnected the device. Reconnect it in the INDI control panel or the StellarMate app.
 
