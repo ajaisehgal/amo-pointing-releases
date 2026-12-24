@@ -1,6 +1,6 @@
 # AMO Pointing
 
-AMO Pointing builds a pointing model for a telescope. It slews the mount around the sky, plate-solves a short exposure at each point, fits a pointing model to those samples, and can write the coefficients to the mount controller after a preview, a backup, and a confirmation. While primarily designed for Astrometric Instruments ATCP controlled mounts, it can be used for any mount that accepts pointing coefficients.
+AMO Pointing builds a pointing model for a telescope. It slews the mount around the sky, plate-solves a short exposure at each point, fits a pointing model to those samples, and can write the coefficients to the mount controller after a preview, a backup, and a confirmation. While primarily designed for Astrometric Instruments ATCS controlled mounts, it can be used for any mount that accepts pointing coefficients.
 
 ## Safety Notice — Use at Your Own Risk
 
@@ -13,10 +13,12 @@ AMO Pointing actively commands the telescope mount, camera, and dome. **Use at y
 | Mac with Apple silicon (M1 and later) | INDI or ASCOM Alpaca | [`AMO-Pointing-1.5.9-macos-arm64.pkg`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-arm64.pkg) |
 | Mac with an Intel processor | INDI or ASCOM Alpaca | [`AMO-Pointing-1.5.9-macos-x86_64.pkg`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-x86_64.pkg) |
 | Windows 10 or 11, x86-64 | ASCOM Alpaca | [`AMO-Pointing-1.5.9-windows-x86_64-setup.exe`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-windows-x86_64-setup.exe) |
-| Ubuntu, Debian, and StellarMate OS (x86_64) | INDI or ASCOM Alpaca | [`amo-pointing_1.5.9_amd64.deb`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_amd64.deb) |
-| Raspberry Pi and other ARM64 Linux | INDI or ASCOM Alpaca | [`amo-pointing_1.5.9_arm64.deb`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_arm64.deb) |
+| Ubuntu, Debian, and Raspberry Pi OS (x86_64) | INDI or ASCOM Alpaca | [`amo-pointing_1.5.9_amd64.deb`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_amd64.deb) |
+| Ubuntu, Debian, and Raspberry Pi OS (ARM64) | INDI or ASCOM Alpaca | [`amo-pointing_1.5.9_arm64.deb`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_arm64.deb) |
+| StellarMate OS, Arch, and other non-Debian Linux (x86_64) | INDI or ASCOM Alpaca | [`amo-pointing-1.5.9-linux-x86_64.run`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run) |
+| StellarMate OS, Arch, and other non-Debian Linux (ARM64) | INDI or ASCOM Alpaca | [`amo-pointing-1.5.9-linux-aarch64.run`](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) |
 
-Linux builds need glibc 2.39 or later and an X11 or Wayland desktop. A `.run` file is also on the release for a custom directory or a distribution that does not use `apt`. It checks the processor before it installs.
+Linux builds need glibc 2.39 or later and an X11 or Wayland desktop. StellarMate OS is Arch-based and uses `pacman`, with an atomic read-only root, so install it with the `.run` file. Use that same `.run` file on Arch and on any other Linux that is not Debian-based. Ubuntu, Debian, and Raspberry Pi OS install the `.deb` with `sudo apt install`. The `.run` file checks the processor before it installs, and it can also install into a custom directory.
 
 ## Download
 
@@ -24,10 +26,10 @@ Linux builds need glibc 2.39 or later and an X11 or Wayland desktop. A `.run` fi
 
 | File | Download |
 | --- | --- |
-| Ubuntu, Debian, and StellarMate OS (x86_64) | [amo-pointing_1.5.9_amd64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_amd64.deb) |
-| Raspberry Pi and other ARM64 Linux | [amo-pointing_1.5.9_arm64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_arm64.deb) |
-| Linux x86_64, custom path or non-apt | [amo-pointing-1.5.9-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run) |
-| Linux ARM64, custom path or non-apt | [amo-pointing-1.5.9-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) |
+| Ubuntu, Debian, and Raspberry Pi OS (x86_64) | [amo-pointing_1.5.9_amd64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_amd64.deb) |
+| Ubuntu, Debian, and Raspberry Pi OS (ARM64) | [amo-pointing_1.5.9_arm64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_arm64.deb) |
+| StellarMate OS, Arch, and other non-Debian Linux (x86_64) | [amo-pointing-1.5.9-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run) |
+| StellarMate OS, Arch, and other non-Debian Linux (ARM64) | [amo-pointing-1.5.9-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) |
 | Mac with Apple silicon | [AMO-Pointing-1.5.9-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-arm64.pkg) |
 | Mac with an Intel processor | [AMO-Pointing-1.5.9-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-x86_64.pkg) |
 | Windows installer | [AMO-Pointing-1.5.9-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-windows-x86_64-setup.exe) |
@@ -39,25 +41,31 @@ Each installer includes the user guide as a PDF and the third-party notices.
 
 ## Install
 
-**Ubuntu, Debian, and StellarMate OS (x86_64):**
+**Ubuntu, Debian, and Raspberry Pi OS (x86_64):**
 
 ```sh
 sudo apt install ./amo-pointing_1.5.9_amd64.deb
 ```
 
-**Raspberry Pi and other ARM64 Linux:**
+**Ubuntu, Debian, and Raspberry Pi OS (ARM64):**
 
 ```sh
 sudo apt install ./amo-pointing_1.5.9_arm64.deb
 ```
 
-**A custom directory, or a distribution that does not use apt:**
+**StellarMate OS, Arch, and other non-Debian Linux (x86_64):**
 
 ```sh
 sh ./amo-pointing-1.5.9-linux-x86_64.run
 ```
 
-Use `amo-pointing-1.5.9-linux-aarch64.run` when `uname -m` prints `aarch64` or `arm64`. The installer checks the processor before it writes any files. A file for the other processor stops and names the download to use, and it leaves an existing installation in place.
+**StellarMate OS, Arch, and other non-Debian Linux (ARM64):**
+
+```sh
+sh ./amo-pointing-1.5.9-linux-aarch64.run
+```
+
+`uname -m` prints `x86_64` or `aarch64`. `arm64` is the same as `aarch64`. The `.run` installer checks the processor before it writes any files. A file for the other processor stops and names the download to use, and it leaves an existing installation in place. On StellarMate, when `/run/media/stellarmate/Data` is writable, the `.run` file installs onto that Data disk so the program survives an OS update. The same `.run` file can install into a custom directory on Ubuntu, Debian, or Raspberry Pi OS.
 
 **macOS:** open `AMO-Pointing-1.5.9-macos-arm64.pkg` or `AMO-Pointing-1.5.9-macos-x86_64.pkg`. On macOS 15 and later, if the package cannot be opened, use **System Settings → Privacy & Security → Open Anyway**.
 
