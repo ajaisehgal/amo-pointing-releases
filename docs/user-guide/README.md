@@ -11,26 +11,27 @@ AMO Pointing slews your mount around the sky, plate-solves a short exposure at e
 - Installs **ASTAP** and its star database for you; **Astrometry.net** is supported too.
 - Fits equatorial, German equatorial, and alt-az models, with charts of the residuals before and after the fit.
 - Writes ATCS pointing coefficients over INDI or Alpaca, with limit checks, automatic backups, and read-back verification.
+- On connect, writes today's IERS Bulletin A UT1-UTC to a mount driver that exposes `ATCS_UT1.OFFSET` (Astrometric ATCS today). A driver without that property is left unchanged.
 - Watches the observatory through a **Ring** camera or any **web camera** (snapshot, RTSP, HLS, or MJPEG) while it works.
 
-## Download — Version 1.5.7
+## Download — Version 1.5.8
 
-Files are on the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest). Checksums are in [SHA256SUMS.txt](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/SHA256SUMS.txt).
+Files are on the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest). Checksums are in [SHA256SUMS.txt](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/SHA256SUMS.txt).
 
 | Your Computer | Download |
 | --- | --- |
-| Mac with Apple silicon (M1 and later) | [AMO-Pointing-1.5.7-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-macos-arm64.pkg) |
-| Mac with an Intel processor | [AMO-Pointing-1.5.7-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-macos-x86_64.pkg) |
-| StellarMate X and other x86_64 Linux | [amo-pointing-1.5.7-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-linux-x86_64.run) |
-| Raspberry Pi-based StellarMate and other aarch64 Linux | [amo-pointing-1.5.7-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-linux-aarch64.run) |
-| Windows 10 and 11 (64-bit) | [AMO-Pointing-1.5.7-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/AMO-Pointing-1.5.7-windows-x86_64-setup.exe) or the portable [amo-pointing-1.5.7-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.7/amo-pointing-1.5.7-windows-x86_64.zip) |
+| Mac with Apple silicon (M1 and later) | [AMO-Pointing-1.5.8-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-macos-arm64.pkg) |
+| Mac with an Intel processor | [AMO-Pointing-1.5.8-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-macos-x86_64.pkg) |
+| StellarMate X and other x86_64 Linux | [amo-pointing-1.5.8-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-linux-x86_64.run) |
+| Raspberry Pi-based StellarMate and other aarch64 Linux | [amo-pointing-1.5.8-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-linux-aarch64.run) |
+| Windows 10 and 11 (64-bit) | [AMO-Pointing-1.5.8-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/AMO-Pointing-1.5.8-windows-x86_64-setup.exe) or the portable [amo-pointing-1.5.8-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.8/amo-pointing-1.5.8-windows-x86_64.zip) |
 
 Each installer is self-contained: it includes everything AMO Pointing needs, this documentation as a PDF, and the third-party license notices.
 
 ## Install
 
 - **macOS 12 or later:** open the `.pkg`. The first time, macOS asks you to allow it in **System Settings → Privacy & Security → Open Anyway**. [Details](AMO-Pointing-User-Guide.md#installing-on-macos)
-- **Linux and StellarMate:** `chmod +x amo-pointing-1.5.7-linux-x86_64.run && ./amo-pointing-1.5.7-linux-x86_64.run` as your normal user (no `sudo`). [Details](AMO-Pointing-User-Guide.md#installing-on-linux-and-stellarmate)
+- **Linux and StellarMate:** `chmod +x amo-pointing-1.5.8-linux-x86_64.run && ./amo-pointing-1.5.8-linux-x86_64.run` as your normal user (no `sudo`). [Details](AMO-Pointing-User-Guide.md#installing-on-linux-and-stellarmate)
 - **Windows:** run the `setup.exe`. If SmartScreen appears, click **More info → Run anyway**. [Details](AMO-Pointing-User-Guide.md#installing-on-windows)
 
 ## Documentation
@@ -38,6 +39,7 @@ Each installer is self-contained: it includes everything AMO Pointing needs, thi
 - [AMO Pointing User Guide](AMO-Pointing-User-Guide.md) (also as a [PDF](AMO-Pointing-User-Guide.pdf))
   - [Quick Start: Your First Model](AMO-Pointing-User-Guide.md#quick-start-your-first-model)
   - [Mount_Camera Setup](AMO-Pointing-User-Guide.md#mount_camera-setup)
+  - [UT1-UTC](AMO-Pointing-User-Guide.md#ut1-utc)
   - [Plate Solvers](AMO-Pointing-User-Guide.md#plate-solvers)
   - [Capture Points](AMO-Pointing-User-Guide.md#capture-points)
   - [Pointing Model](AMO-Pointing-User-Guide.md#pointing-model)
