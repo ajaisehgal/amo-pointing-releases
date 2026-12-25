@@ -4,7 +4,7 @@ Copyright (c) 2026 Ajai Sehgal. All rights reserved.
 
 Fitted coefficients are mount-minus-solved residuals, in arcseconds. That is
 the error. A correction that removes the residual has the opposite sign.
-Every generic export says this in the file. The ATCS file says it too, and
+Every generic export says this in the file. The Astrometric Instruments ATCS Controller (ATCS) file says it too, and
 then applies the mapping below, which already includes those signs.
 
 ## Plugins
@@ -105,7 +105,7 @@ are otherwise the same as the INDI write.
 `--profile generic` on Alpaca does not send those commands. Direct
 CommandString writes are only for the atcs profile on a controller that
 speaks them. INDI still writes a generic profile to `POINTING_COEFFICIENTS`
-and an atcs profile to `ATCS_PM_CURRENT`. Export to a file works for either
+and an atcs profile to `ATCS_POINTING_TERMS`. Export to a file works for either
 profile with no mount.
 
 ```sh
@@ -135,11 +135,11 @@ button loads that backup into the preview and does not send it until
 
 ```sh
 amop-cli write sample.apdat --profile atcs \
-    --host stellarmate.local --port 7624 --device "Astrometric ATCS"
+    --host stellarmate.tailnet --port 7624 --device "Astrometric ATCS"
 amop-cli write sample.apdat --profile atcs \
-    --host stellarmate.local --device "Astrometric ATCS" --yes
+    --host stellarmate.tailnet --device "Astrometric ATCS" --yes
 amop-cli revert --profile atcs \
-    --host stellarmate.local --device "Astrometric ATCS" --yes
+    --host stellarmate.tailnet --device "Astrometric ATCS" --yes
 ```
 
 `--device` is the device name the INDI driver registers. For this driver
@@ -149,21 +149,25 @@ property `POINTING_COEFFICIENTS`. Index terms IH, ID, IA, and IE use the
 +/-1800 arcsec limit. Other generic terms use +/-900 arcsec as a safety
 ceiling.
 
-`--profile atcs` uses the Pointing Model tab of the INDI ATCS driver.
-The names below were read from that driver. Its code is not part
-of this program.
+`--profile atcs` uses `ATCS_POINTING_TERMS` on the INDI ATCS driver in
+[indilib/indi](https://github.com/indilib/indi)
+(`drivers/telescope/atcl_setup.h`). That number property is writable and has
+31 elements: IX, IY, SX, SY, YX, YXD, OY, FF, SA, SH, FL, FS, FT, and the
+harmonic channels X1, X2, Y1, Y2, U1, and V1 (frequency, magnitude, and
+phase on each). The driver's code is not part of this program.
 
 | property | role |
 | --- | --- |
-| `ATCS_PM_CURRENT` | Current coefficients. Elements IX, IY, YX, OY, YXD, SA, SH, FF, FS, FT, SX, SY, FL. Read-only on that driver. |
+| `ATCS_POINTING_TERMS` | Current coefficients. The 31 elements above. Writable on the upstream driver. |
 | `ATCS_POINTING_FILE` | Text element `PATH`, the pointing file the driver can load. |
 | `ATCS_POINTING_FILE_ACTION` | Switch element `LOAD`. |
 | `EQUATORIAL_EOD_COORD` | State `Busy` means the mount is slewing. `HORIZONTAL_COORD` is treated the same way. |
 
-Because `ATCS_PM_CURRENT` is read-only, a write reads it for the backup and
-then loads a pointing file: set `PATH`, then `LOAD`. If a device publishes
-`ATCS_PM_CURRENT` as writable, the same command sends the numbers directly
-instead. The generic profile always sends numbers. The file has to be
+A write reads `ATCS_POINTING_TERMS` for the backup. When that property is
+writable, the same command sends the numbers directly. When it is read-only,
+the write loads a pointing file: set `PATH`, then `LOAD`. The generic
+profile always sends numbers. A loaded mount profile can name a different
+INDI property, and that name is what is read and written. The file has to be
 readable by the driver, so the INDI server and this program need to see the
 same path. A remote server that cannot read the file is reported as a
 failed write, and the backup is kept.
@@ -183,7 +187,7 @@ In order:
    ATCS keeps standard coefficients, harmonic magnitude, and harmonic phase
    to 0.1 (`PG` returns one decimal). Harmonic frequency (`X1F`, `X2F`,
    `Y1F`, `Y2F`) is kept to 0.01. The atcs profile, and a mount profile on
-   `ATCS_PM_CURRENT`, round each value to its step before sending and accept
+   `ATCS_POINTING_TERMS`, round each value to its step before sending and accept
    a read-back up to 0.11 from a 0.1 step, or 0.011 from a 0.01 step. A
    firmware that truncates rather than rounds stays inside that. A rejected
    or changed term is still a mismatch.
@@ -218,7 +222,8 @@ Profile Template… writes the built-in ATCS rows as a starter CSV. A loaded
 profile supplies the term names, factors, limits, and INDI property used by
 Preview, Export, and Write These Coefficients. The built-in entry is shown as ATCS and stored as `atcs`. It
 stays the default and still uses the pointing-file loader when
-`ATCS_PM_CURRENT` is read-only. The CSV columns are
+`ATCS_POINTING_TERMS` is read-only. A loaded profile can name another INDI
+property in the CSV. The CSV columns are
 `fitted_term,mount_term,factor,limit_arcsec,indi_property,setter,setter_label`.
 Lines starting with `#` are comments. `# name:` and `# indi_property:` set
 metadata. A blank property name means `POINTING_COEFFICIENTS`.

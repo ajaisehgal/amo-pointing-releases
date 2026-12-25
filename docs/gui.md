@@ -124,7 +124,13 @@ Backup stays disabled until a backup file is on disk, and turns on as soon
 as a write creates one. The details are in `docs/controller-export.md`.
 
 Mount_Camera Setup holds the shared observatory setup. Backend is
-Simulator or INDI. Observatory Camera, a compact list under Backend, picks
+Simulator, INDI, or ASCOM Alpaca on macOS and Linux. Windows offers Simulator
+and ASCOM Alpaca. Choosing ASCOM Alpaca retitles the three boxes Mount ASCOM
+Alpaca, Dome ASCOM Alpaca, and Camera ASCOM Alpaca, the same layout as
+Windows: Host, Port, Discover on the mount, Connect, Disconnect, Refresh,
+and the device list in each box. There is no separate ASCOM Alpaca box.
+Choosing INDI again restores Mount INDI, Dome INDI, and Camera INDI, and
+each backend keeps its own host, port, and device. Observatory Camera, a compact list under Backend, picks
 the view on the Observatory Camera tab: Ring Camera or Web Camera. Mount INDI and Camera INDI are separate: each has a
 host, a port, Connect, Disconnect, Refresh, a status line, and a device
 list filled from that server. The device lists are wide enough for a full
@@ -169,7 +175,7 @@ three boxes share the width equally. On macOS and Linux it follows the
 backend: Dome INDI lists every device with `DOME_INTERFACE` or a dome
 property (`ABS_DOME_POSITION`, `DOME_MOTION`, `DOME_SHUTTER`, `DOME_PARK`),
 and Same Server As Mount keeps it on the mount host and port. With Alpaca,
-and always on Windows, the dome comes from the Alpaca server's Dome list.
+and always on Windows, the box is titled Dome ASCOM Alpaca and the dome comes from the Alpaca server's Dome list. Same Server As Mount, Host, and Port stay in the box.
 Five pills on one line show the link, Idle or Slewing, Parked or Unparked,
 the shutter (Open, Closed, Opening, Closing, Error), and Slaved or Unslaved;
 each names what it shows in its tooltip. They are a little smaller than the
@@ -336,7 +342,8 @@ the program starts.
 ## About
 
 Help → About AMO Pointing… shows AMO Pointing 1.5.9, the copyright
-`Copyright © 2026 Ajai Sehgal. All rights reserved.`, and a License &
+`Copyright © 2026 Ajai Sehgal. All rights reserved.`, a Use at your own risk
+notice that the program drives the mount, camera, and dome, and a License &
 Third-Party Notices section. The notices name ASTAP (MPL-2.0, Han Kleijn) and
 Solve-Field (Astrometry.net, GPLv3 or later and a 3-clause BSD license) as
 separate programs invoked on the command line, and Qt 6, libindiclient, and
@@ -376,9 +383,14 @@ series through 4107–4119, instead of a fixed wide-field set. Install ASTAP
 and the chosen database downloads the official command-line program and that
 database into the user data directory, on a background transfer with a
 progress bar and Cancel, then runs the program. It does not use sudo, a
-package manager, or a StellarMate system update. On macOS, the Solve-Field
-button runs `brew install astrometry-net` when Homebrew is present and
-downloads the index files for the entered field. On Linux, when Solve-Field
+package manager, or a StellarMate system update. On macOS the normal
+setup is **Install Solve-Field** in that dialog: it installs the program
+and downloads the index files for the entered field into the user directory.
+Homebrew is not part of that setup. If the program is already present the
+button reads **Download Index Files** and only fetches indexes. If the
+in-app install does not finish, `brew install astrometry-net` is an optional
+fallback; **Detect** then finds it and **Download Index Files** fetches the
+indexes. On Linux, when Solve-Field
 is absent, the dialog says so and points at the ASTAP installer instead of
 changing system packages. A saved solver path is kept; an empty path is
 filled from the usual install locations, including the app data download

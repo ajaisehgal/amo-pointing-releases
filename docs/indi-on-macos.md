@@ -10,18 +10,24 @@ Homebrew does not ship a current INDI client library. Build the shared
 library from source and point CMake at it. Do not link `libindiclient.a`.
 
 The installers on the Releases page already include the INDI client
-library. The steps below are for a source checkout. The `tools/` scripts
-named here are part of that checkout and are not in this download repository.
+library. The steps below are for a source checkout of AMO Pointing. The
+`tools/` scripts named here are part of that checkout and are not in this
+download repository.
 
 ## Apple Silicon
 
-Install the build tools and Qt, then build the INDI client library.
+This is the build that has been run on the observatory Mac. Clone the
+private AMO Pointing repository with the GitHub CLI (`gh repo clone`); a
+password prompt against GitHub does not authenticate.
 
 ```sh
+gh repo clone ajaisehgal/AMO-Pointing
+cd AMO-Pointing
 brew install cmake ninja eigen catch2
 brew install cfitsio libnova libusb gsl fftw libev jpeg-turbo curl zlib pkgconf
-python3 -m venv "$HOME/aqt" && "$HOME/aqt/bin/pip" install aqtinstall
-"$HOME/aqt/bin/aqt" install-qt mac desktop 6.8.3 clang_64 -m qtmultimedia --outputdir "$HOME/Qt"
+python3 -m venv "$HOME/aqt"
+"$HOME/aqt/bin/pip" install "aqtinstall @ git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4"
+"$HOME/aqt/bin/aqt" install-qt mac desktop 6.12.1 clang_64 -m qtmultimedia --outputdir "$HOME/Qt"
 ```
 
 `pkgconf` is required. Without it, configuring INDI stops with
@@ -50,7 +56,7 @@ Configure and build AMO Pointing:
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH="$HOME/.local;$HOME/Qt/6.8.3/macos;$(brew --prefix eigen);$(brew --prefix catch2)"
+  -DCMAKE_PREFIX_PATH="$HOME/.local;$HOME/Qt/6.12.1/macos;$(brew --prefix eigen);$(brew --prefix catch2)"
 cmake --build build
 ctest --test-dir build --output-on-failure
 ./build/amop --check-live-view
@@ -84,7 +90,7 @@ panel. On a Mac with a display, leave `QT_QPA_PLATFORM` unset.
 The KStars macOS build (Craft, or the official KStars packaging scripts)
 also produces `libindiclient.dylib`. After that build, put its install
 prefix on `CMAKE_PREFIX_PATH` in place of `$HOME/.local`, and keep
-`$HOME/Qt/6.8.3/macos` for Qt.
+`$HOME/Qt/6.12.1/macos` for Qt.
 Configure prints `-- Qt6 Multimedia: ON`; `./build/amop --check-live-view`
 confirms Live View loads.
 
@@ -92,15 +98,19 @@ confirms Live View loads.
 
 `tools/build_macos_indi.sh <prefix>` builds the INDI client library (tag
 v2.1.6, client only) and its LGPL dependency as shared libraries for the
-current deployment target. `tools/make_macos_app.sh` then runs `macdeployqt`
-for Qt, Qt's media plugin and Qt's LGPL FFmpeg libraries, copies
+current deployment target. `tools/make_macos_app.sh` then runs the
+`macdeployqt` from the Qt the binary was linked against (not another
+`macdeployqt` earlier on `PATH`) for Qt, Qt's media plugin and Qt's LGPL
+FFmpeg libraries, copies
 `libindiclient` and its non-system dependencies into
 `AMOPointing.app/Contents/Frameworks`, rewrites every install name to
-`@rpath`, removes absolute rpaths, and signs the bundle ad hoc. Set
-`AP_MACOS_LIB_DIRS` to the INDI prefix's `lib` directory so the script can
+`@rpath`, removes absolute rpaths, and signs the bundle. A local build is
+ad hoc. When `AP_CODESIGN_IDENTITY` is a Developer ID Application identity,
+the same script signs inside-out with the hardened runtime and a timestamp.
+Set `AP_MACOS_LIB_DIRS` to the INDI prefix's `lib` directory so the script can
 find those libraries. The script fails if any Mach-O in the bundle still
 loads a library from outside the bundle or the system. Nothing is expected
-in `/usr/local` or Homebrew on the Mac that runs the installed application. The same `.app` is what a
+in `/usr/local` or Homebrew on the observatory Mac. The same `.app` is what a
 Mac uses to reach a StellarMate `indiserver` over the network (for example
 over Tailscale): the server runs on the StellarMate, and the client library
 runs inside the application.
