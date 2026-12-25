@@ -67,7 +67,7 @@ sh ./amo-pointing-1.5.9-linux-aarch64.run
 
 `uname -m` prints `x86_64` or `aarch64`. `arm64` is the same as `aarch64`. The `.run` installer checks the processor before it writes any files. A file for the other processor stops and names the download to use, and it leaves an existing installation in place. On StellarMate, when `/run/media/stellarmate/Data` is writable, the `.run` file installs onto that Data disk so the program survives an OS update. The same `.run` file can install into a custom directory on Ubuntu, Debian, or Raspberry Pi OS.
 
-**macOS:** open `AMO-Pointing-1.5.9-macos-arm64.pkg` or `AMO-Pointing-1.5.9-macos-x86_64.pkg`. On macOS 15 and later, if the package cannot be opened, use **System Settings → Privacy & Security → Open Anyway**.
+**macOS:** open `AMO-Pointing-1.5.9-macos-arm64.pkg` or `AMO-Pointing-1.5.9-macos-x86_64.pkg`. Both packages are signed with an Apple Developer ID and notarized by Apple, so macOS opens them.
 
 **Windows:** run `AMO-Pointing-1.5.9-windows-x86_64-setup.exe`. If SmartScreen appears, choose **More info**, then **Run anyway**. The `.zip` is the same build without the installer.
 

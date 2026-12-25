@@ -26,7 +26,7 @@ You may replace any of these libraries with your own build of a compatible versi
 
 | Platform | Where the Libraries Are |
 | --- | --- |
-| macOS | `/Applications/AMOPointing.app/Contents/Frameworks/` (Qt frameworks, FFmpeg, `libindiclient`, `libnova`) and `Contents/PlugIns/` (Qt plugins). Re-sign the app after replacing a file: `codesign --force --deep --sign - /Applications/AMOPointing.app`. |
+| macOS | `/Applications/AMOPointing.app/Contents/Frameworks/` (Qt frameworks, FFmpeg, `libindiclient`, `libnova`) and `Contents/PlugIns/` (Qt plugins). Replacing a library invalidates the Developer ID signature. Sign the app again with a Developer ID Application certificate and notarize it before Gatekeeper will open the replaced build. |
 | Linux | `<install folder>/lib/` (shared libraries, with the original SONAMEs) and `<install folder>/lib/qt6/plugins/`. |
 | Windows | The install folder (`Qt6*.dll`, `avcodec-*.dll`, `avformat-*.dll`, `avutil-*.dll`, `swresample-*.dll`, `swscale-*.dll`) and its plugin subfolders. |
 

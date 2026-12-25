@@ -32,7 +32,7 @@ Each installer is self-contained: it includes everything AMO Pointing needs, thi
 
 ## Install
 
-- **macOS 12 or later:** open the `.pkg`. The first time, macOS asks you to allow it in **System Settings → Privacy & Security → Open Anyway**. [Details](AMO-Pointing-User-Guide.md#installing-on-macos)
+- **macOS 12 or later:** open the `.pkg`. It is signed with a Developer ID and notarized by Apple. [Details](AMO-Pointing-User-Guide.md#installing-on-macos)
 - **Ubuntu, Debian, and Raspberry Pi OS:** `sudo apt install ./amo-pointing_1.5.9_amd64.deb` on x86_64, or `sudo apt install ./amo-pointing_1.5.9_arm64.deb` on ARM64. [Details](AMO-Pointing-User-Guide.md#installing-on-linux-and-stellarmate)
 - **StellarMate OS, Arch, and other non-Debian Linux:** `sh ./amo-pointing-1.5.9-linux-x86_64.run` on x86_64, or `sh ./amo-pointing-1.5.9-linux-aarch64.run` on ARM64. The `.run` file checks the processor before it installs. It is also the installer for a custom directory on a Debian-based system. [Details](AMO-Pointing-User-Guide.md#installing-on-linux-and-stellarmate)
 - **Windows:** run the `setup.exe`. If SmartScreen appears, click **More info → Run anyway**. [Details](AMO-Pointing-User-Guide.md#installing-on-windows)

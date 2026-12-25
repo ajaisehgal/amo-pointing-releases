@@ -92,11 +92,8 @@ Every installer contains this guide as `AMO-Pointing-User-Guide.pdf` and the lic
 ## Run the Installer
 
 1. Double-click [AMO-Pointing-1.5.9-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-arm64.pkg) (or [AMO-Pointing-1.5.9-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-x86_64.pkg) on an Intel Mac).
-2. The package is not notarized by Apple, so macOS stops it the first time:
-   - **macOS 15 Sequoia and later:** macOS says the package "cannot be opened". Click **Done**, open **System Settings → Privacy & Security**, scroll to the message about `AMO-Pointing-1.5.9-macos-…pkg`, and click **Open Anyway**. Enter your password, then click **Open Anyway** again.
-   - **macOS 12 to 14:** Control-click (or right-click) the package in Finder, choose **Open**, then click **Open** in the dialog.
-3. Follow the installer. It asks for an administrator password because it installs into `/Applications`.
-4. Open **AMO Pointing** from Launchpad or the Applications folder.
+2. Follow the installer. It asks for an administrator password because it installs into `/Applications`. The package is signed with a Developer ID and notarized by Apple, so macOS opens it.
+3. Open **AMO Pointing** from Launchpad or the Applications folder.
 
 The installer puts these files on the Mac:
 
@@ -106,7 +103,7 @@ The installer puts these files on the Mac:
 | `/usr/local/bin/amop-cli` | A small launcher for the command-line program inside the app. |
 | `/Library/Documentation/AMO Pointing/` | This guide (PDF and Markdown with its images) and `THIRD_PARTY_NOTICES.md`. |
 
-Nothing else needs to be installed. You do not need Homebrew, Qt, or INDI on the Mac to run AMO Pointing. If the app itself is ever blocked at first launch, open **System Settings → Privacy & Security** and click **Open Anyway** for AMOPointing.
+Nothing else needs to be installed. You do not need Homebrew, Qt, or INDI on the Mac to run AMO Pointing. The installed app is notarized with the package, so Launchpad and Finder open it.
 
 To confirm the install, open Terminal and run:
 
@@ -941,7 +938,7 @@ A pointing file (`.apdat`) is plain text: the line `APDAT 1`, a header of `key: 
 
 ## Installation
 
-**macOS says the package or the app cannot be opened.** It is not notarized. Use **System Settings → Privacy & Security → Open Anyway** (macOS 15 and later), or Control-click → **Open** (macOS 12 to 14). See [Installing on macOS](#installing-on-macos).
+**macOS says the package or the app cannot be opened.** Download the `.pkg` again from the [release page](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest) and open that file. The release package is signed with a Developer ID and notarized by Apple. See [Installing on macOS](#installing-on-macos).
 
 **Windows says "Windows protected your PC".** Click **More info**, then **Run anyway**.
 
