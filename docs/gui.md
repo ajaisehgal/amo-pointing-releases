@@ -318,15 +318,38 @@ first part of a multipart reply is used); Snapshot fetches it and the log
 records the received size, and Auto-Refresh repeats it every 2 to 60 s.
 Live View URL is `rtsp://`, `rtsps://`, or an `.m3u8` address, played
 through Qt Multimedia, or any other `http(s)://` address, read directly as an
-MJPEG stream. Username and Password are optional: they are sent as HTTP
-Basic authentication and put into an `rtsp://` address that carries no user
-of its own. Auto-Reconnect, Max Live View, and Stop When Leaving Tab work as
+MJPEG stream.
+
+Username and Password are optional. They are stored in `web-camera.json`
+(owner-only, 0600, on macOS and Linux) and the saved Snapshot and Live View
+URLs keep any placeholders. The password is not written into those URLs.
+The log, status line, and errors never show the password, a password or
+token inside a URL, or a token-like query value.
+
+`{user}` and `{password}` in either URL are filled from those fields when
+the request is made, percent-encoded for the component they land in. `{pwd}`
+and `{pass}` are aliases of `{password}`. The match ignores case. Use the
+placeholders when the camera reads the name and password from the URL. Leave
+them out when the camera uses HTTP authentication: the fields are then sent
+as Basic, and as Digest when the camera challenges and Qt can answer.
+A URL that contains a placeholder is not also sent with an Authorization
+header unless the camera challenges for one. An `rtsp://` address with no
+user of its own receives the username and password in the URL.
+
+Worked examples:
+
+- Older Foscam MJPEG: `http://CAMERA_IP/videostream.cgi?user={user}&pwd={password}`
+- Axis, HTTP auth, no placeholders: `http://CAMERA_IP/axis-cgi/mjpg/video.cgi`
+- RTSP, credentials from the fields: `rtsp://CAMERA:554/stream1`
+- RTSP, placeholders kept in the saved URL: `rtsp://{user}:{password}@CAMERA:554/stream1`
+
+`Host requires authentication` means the camera wants credentials in the URL
+(use the placeholders) or different HTTP credentials.
+
+Auto-Reconnect, Max Live View, and Stop When Leaving Tab work as
 on Ring Camera, with the same 30 to 3600 s interval (540 s by default), the
 same immediate rescheduling, and the same cause in the log. Its
-pill reads Idle, Connecting, Live, Snapshot, or Error. The
-settings are kept in `web-camera.json`, owner-only (0600) on macOS and
-Linux. The log, status line, and errors never show the password, a
-password or token inside a URL, or a token-like query value. A build without
+pill reads Idle, Connecting, Live, Snapshot, or Error. A build without
 Qt Multimedia still offers Snapshot and MJPEG Live View.
 
 `tools/ring_bridge/` is still available for a site that must keep the Ring
@@ -341,7 +364,7 @@ the program starts.
 
 ## About
 
-Help → About AMO Pointing… shows AMO Pointing 1.5.9, the copyright
+Help → About AMO Pointing… shows AMO Pointing 1.5.10, the copyright
 `Copyright © 2026 Ajai Sehgal. All rights reserved.`, a Use at your own risk
 notice that the program drives the mount, camera, and dome, and a License &
 Third-Party Notices section. The notices name ASTAP (MPL-2.0, Han Kleijn) and

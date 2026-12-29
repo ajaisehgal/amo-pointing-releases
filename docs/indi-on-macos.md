@@ -9,20 +9,15 @@ It is not copied into the source tree.
 Homebrew does not ship a current INDI client library. Build the shared
 library from source and point CMake at it. Do not link `libindiclient.a`.
 
-The installers on the Releases page already include the INDI client
-library. The steps below are for a source checkout of AMO Pointing. The
-`tools/` scripts named here are part of that checkout and are not in this
-download repository.
-
 ## Apple Silicon
 
-This is the build that has been run on the observatory Mac. Clone the
-private AMO Pointing repository with the GitHub CLI (`gh repo clone`); a
-password prompt against GitHub does not authenticate.
+This is the build that has been run on the observatory Mac. Clone this
+private repository with the GitHub CLI (`gh repo clone`); a password prompt
+against GitHub does not authenticate.
 
 ```sh
-gh repo clone ajaisehgal/AMO-Pointing
-cd AMO-Pointing
+gh repo clone ajaisehgal/anarchist-pointing
+cd anarchist-pointing
 brew install cmake ninja eigen catch2
 brew install cfitsio libnova libusb gsl fftw libev jpeg-turbo curl zlib pkgconf
 python3 -m venv "$HOME/aqt"

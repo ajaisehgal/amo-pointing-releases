@@ -1,4 +1,4 @@
-# AMO Pointing 1.5.9 — Third-Party Notices
+# AMO Pointing 1.5.10 — Third-Party Notices
 
 AMO Pointing is copyright © 2026 Ajai Sehgal. All rights reserved. AMO Pointing itself is proprietary software.
 

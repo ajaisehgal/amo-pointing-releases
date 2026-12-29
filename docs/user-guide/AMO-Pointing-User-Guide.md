@@ -1,4 +1,4 @@
-# AMO Pointing 1.5.9 User Guide
+# AMO Pointing 1.5.10 User Guide
 
 AMO Pointing builds a pointing model for your telescope. It slews the mount around the sky, takes a short exposure at each point, plate-solves the image, and records where the mount thought it was against where it really was. It then fits a pointing model to those samples, shows how good the fit is, and can write the coefficients to the mount controller, with a backup and a confirmation before anything is sent.
 
@@ -71,17 +71,17 @@ AMO Pointing is a network client. It opens no listening ports of its own. Allow 
 
 # Downloads
 
-Version 1.5.9 is on the [latest AMO Pointing release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest). The `.pkg`, `.deb`, `.run`, and `setup.exe` files are the installers. The `.zip` is the portable Windows build. [SHA256SUMS.txt](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/SHA256SUMS.txt) lists the checksum of each file.
+Version 1.5.10 is on the [latest AMO Pointing release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest). The `.pkg`, `.deb`, `.run`, and `setup.exe` files are the installers. The `.zip` is the portable Windows build. [SHA256SUMS.txt](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/SHA256SUMS.txt) lists the checksum of each file.
 
 | Computer | File |
 | --- | --- |
-| Mac with Apple silicon (M1 and later) | [AMO-Pointing-1.5.9-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-arm64.pkg) |
-| Mac with an Intel processor | [AMO-Pointing-1.5.9-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-x86_64.pkg) |
-| Ubuntu, Debian, and Raspberry Pi OS (x86_64) | [amo-pointing_1.5.9_amd64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_amd64.deb) |
-| Ubuntu, Debian, and Raspberry Pi OS (ARM64) | [amo-pointing_1.5.9_arm64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_arm64.deb) |
-| StellarMate OS, Arch, and other non-Debian Linux (x86_64) | [amo-pointing-1.5.9-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run) |
-| StellarMate OS, Arch, and other non-Debian Linux (ARM64) | [amo-pointing-1.5.9-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) |
-| Windows 10 or 11, 64-bit | [AMO-Pointing-1.5.9-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-windows-x86_64-setup.exe) or the portable [amo-pointing-1.5.9-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-windows-x86_64.zip) |
+| Mac with Apple silicon (M1 and later) | [AMO-Pointing-1.5.10-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/AMO-Pointing-1.5.10-macos-arm64.pkg) |
+| Mac with an Intel processor | [AMO-Pointing-1.5.10-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/AMO-Pointing-1.5.10-macos-x86_64.pkg) |
+| Ubuntu, Debian, and Raspberry Pi OS (x86_64) | [amo-pointing_1.5.10_amd64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing_1.5.10_amd64.deb) |
+| Ubuntu, Debian, and Raspberry Pi OS (ARM64) | [amo-pointing_1.5.10_arm64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing_1.5.10_arm64.deb) |
+| StellarMate OS, Arch, and other non-Debian Linux (x86_64) | [amo-pointing-1.5.10-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing-1.5.10-linux-x86_64.run) |
+| StellarMate OS, Arch, and other non-Debian Linux (ARM64) | [amo-pointing-1.5.10-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing-1.5.10-linux-aarch64.run) |
+| Windows 10 or 11, 64-bit | [AMO-Pointing-1.5.10-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/AMO-Pointing-1.5.10-windows-x86_64-setup.exe) or the portable [amo-pointing-1.5.10-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing-1.5.10-windows-x86_64.zip) |
 
 On a Mac, **Apple menu → About This Mac** shows **Chip: Apple M…** for Apple silicon or **Processor: Intel** for Intel. On Linux, `uname -m` prints `x86_64` or `aarch64`. `arm64` is the same as `aarch64`. Ubuntu, Debian, and Raspberry Pi OS use the `.deb` and `sudo apt install`. StellarMate OS, Arch, and other non-Debian Linux use the `.run` file, which checks the processor before it installs. The `.run` file is also the installer for a custom directory. See [Installing on Linux and StellarMate](#installing-on-linux-and-stellarmate).
 
@@ -91,7 +91,7 @@ Every installer contains this guide as `AMO-Pointing-User-Guide.pdf` and the lic
 
 ## Run the Installer
 
-1. Double-click [AMO-Pointing-1.5.9-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-arm64.pkg) (or [AMO-Pointing-1.5.9-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-macos-x86_64.pkg) on an Intel Mac).
+1. Double-click [AMO-Pointing-1.5.10-macos-arm64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/AMO-Pointing-1.5.10-macos-arm64.pkg) (or [AMO-Pointing-1.5.10-macos-x86_64.pkg](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/AMO-Pointing-1.5.10-macos-x86_64.pkg) on an Intel Mac).
 2. Follow the installer. It asks for an administrator password because it installs into `/Applications`. The package is signed with a Developer ID and notarized by Apple, so macOS opens it.
 3. Open **AMO Pointing** from Launchpad or the Applications folder.
 
@@ -112,7 +112,7 @@ amop-cli version
 /Applications/AMOPointing.app/Contents/MacOS/amop --check-live-view
 ```
 
-The first prints `AMO Pointing 1.5.9`. The second prints `Live View: Ready (...)`.
+The first prints `AMO Pointing 1.5.10`. The second prints `Live View: Ready (...)`.
 
 ## First-Time Setup on macOS
 
@@ -142,16 +142,16 @@ AMO Pointing runs on Ubuntu 24.04 or later, Raspberry Pi OS Trixie 64-bit, Arch 
 
 Use this on Ubuntu, Debian, and Raspberry Pi OS. Download the package on the computer where AMO Pointing will run. In a browser, open the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest):
 
-- [amo-pointing_1.5.9_amd64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_amd64.deb) for x86_64
-- [amo-pointing_1.5.9_arm64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing_1.5.9_arm64.deb) for ARM64, including Raspberry Pi OS
+- [amo-pointing_1.5.10_amd64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing_1.5.10_amd64.deb) for x86_64
+- [amo-pointing_1.5.10_arm64.deb](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing_1.5.10_arm64.deb) for ARM64, including Raspberry Pi OS
 
 Open a terminal in the folder that contains the file and run:
 
 ```sh
-sudo apt install ./amo-pointing_1.5.9_amd64.deb
+sudo apt install ./amo-pointing_1.5.10_amd64.deb
 ```
 
-On ARM64, including Raspberry Pi OS, run `sudo apt install ./amo-pointing_1.5.9_arm64.deb`.
+On ARM64, including Raspberry Pi OS, run `sudo apt install ./amo-pointing_1.5.10_arm64.deb`.
 
 The package installs the program under `/opt/amo-pointing`, puts `amop` and `amop-cli` on the command path as `/usr/bin/amop` and `/usr/bin/amop-cli`, and adds **AMO Pointing** to the desktop menu. This guide is in `/opt/amo-pointing/share/doc/amo-pointing/`.
 
@@ -159,7 +159,7 @@ The package installs the program under `/opt/amo-pointing`, puts `amop` and `amo
 amop-cli version
 ```
 
-That prints `AMO Pointing 1.5.9`.
+That prints `AMO Pointing 1.5.10`.
 
 ## Install with the .run File
 
@@ -167,21 +167,21 @@ Use the `.run` file on StellarMate OS, Arch, and any other Linux that is not Deb
 
 Download the file from the [latest release](https://github.com/ajaisehgal/amo-pointing-releases/releases/latest):
 
-- [amo-pointing-1.5.9-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-x86_64.run) for x86_64, including StellarMate X
-- [amo-pointing-1.5.9-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-linux-aarch64.run) for ARM64, including a Pi-based StellarMate
+- [amo-pointing-1.5.10-linux-x86_64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing-1.5.10-linux-x86_64.run) for x86_64, including StellarMate X
+- [amo-pointing-1.5.10-linux-aarch64.run](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing-1.5.10-linux-aarch64.run) for ARM64, including a Pi-based StellarMate
 
 Run it as your normal user:
 
 ```sh
-sh ~/Downloads/amo-pointing-1.5.9-linux-x86_64.run
+sh ~/Downloads/amo-pointing-1.5.10-linux-x86_64.run
 ```
 
-On ARM64, including a Pi-based StellarMate, run `sh ~/Downloads/amo-pointing-1.5.9-linux-aarch64.run`.
+On ARM64, including a Pi-based StellarMate, run `sh ~/Downloads/amo-pointing-1.5.10-linux-aarch64.run`.
 
 Before it extracts or writes any file, the installer compares `uname -m` with the processor it was built for. `x86_64` matches an x86_64 file. `aarch64` and `arm64` match an aarch64 file. A different processor stops, and the message names the file for this machine:
 
 ```text
-Error: this installer is for aarch64, but this machine is x86_64. Use amo-pointing-1.5.9-linux-x86_64.run instead.
+Error: this installer is for aarch64, but this machine is x86_64. Use amo-pointing-1.5.10-linux-x86_64.run instead.
 ```
 
 Nothing already installed is changed.
@@ -292,8 +292,8 @@ In AMO Pointing, on **Mount_Camera Setup**, choose **Backend: INDI**. In **Mount
 
 ## Run the Installer
 
-1. Double-click [AMO-Pointing-1.5.9-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/AMO-Pointing-1.5.9-windows-x86_64-setup.exe). The portable build is [amo-pointing-1.5.9-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.9/amo-pointing-1.5.9-windows-x86_64.zip).
-2. The installer is not code-signed, so Microsoft Defender SmartScreen may say **Windows protected your PC**. Click **More info**, check that the app is `AMO-Pointing-1.5.9-windows-x86_64-setup.exe`, and click **Run anyway**.
+1. Double-click [AMO-Pointing-1.5.10-windows-x86_64-setup.exe](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/AMO-Pointing-1.5.10-windows-x86_64-setup.exe). The portable build is [amo-pointing-1.5.10-windows-x86_64.zip](https://github.com/ajaisehgal/amo-pointing-releases/releases/download/v1.5.10/amo-pointing-1.5.10-windows-x86_64.zip).
+2. The installer is not code-signed, so Microsoft Defender SmartScreen may say **Windows protected your PC**. Click **More info**, check that the app is `AMO-Pointing-1.5.10-windows-x86_64-setup.exe`, and click **Run anyway**.
 3. Choose **Install for me only** (no administrator rights, installs under `%LOCALAPPDATA%\Programs\AMO Pointing`) or **Install for all users** (installs under `C:\Program Files\AMO Pointing`).
 4. Optional tasks: **Create a Desktop Icon**, and **Add the install folder to the user PATH for amop-cli**.
 5. Start **AMO Pointing** from the Start menu. **User Guide (PDF)** is in the same Start menu folder.
@@ -812,9 +812,37 @@ A Web Camera is any IP camera, or a bridge, reachable by address:
 
 - **Snapshot URL:** an `http://` or `https://` address that returns a single JPEG or PNG picture.
 - **Live View URL:** an `rtsp://` or `rtsps://` stream, an `.m3u8` HLS stream, or an `http://` MJPEG stream.
-- **Username** and **Password** (optional) are sent to the camera, saved in `web-camera.json` readable only by your user on macOS and Linux, and never shown in the log.
+- **Username** and **Password** (optional) are saved in `web-camera.json`, readable only by your user on macOS and Linux. The log, the status line, and errors never show the password.
 
-Most cameras publish both: for example `http://observatory-cam.local/snapshot.jpg` and `rtsp://observatory-cam.local:554/stream1`. Your camera's manual lists its addresses.
+Type the real name and password only in **Username** and **Password**. In the URLs, use a placeholder when the camera reads those values from the address. `{user}` becomes the username. `{password}` becomes the password. `{pwd}` and `{pass}` mean the same thing as `{password}`, and the capital letters do not matter. AMO Pointing fills them in when it requests the picture, percent-encoded for the part of the address they sit in. The saved URL keeps the placeholder. It does not keep the filled-in password.
+
+**The camera reads the name and password from the URL.** Put the placeholders in the Snapshot or Live View URL. An older Foscam MJPEG camera is this kind. Its Live View URL is:
+
+```
+http://CAMERA_IP/videostream.cgi?user={user}&pwd={password}
+```
+
+**The camera uses HTTP authentication.** Leave the URL free of placeholders. **Username** and **Password** are sent as HTTP Basic, and as Digest when the camera asks. An Axis camera is this kind. A typical Live View URL is:
+
+```
+http://CAMERA_IP/axis-cgi/mjpg/video.cgi
+```
+
+A URL that already contains a placeholder is not also sent with an HTTP Authorization header unless the camera challenges for one.
+
+**RTSP.** With no user written into the address, Live View puts **Username** and **Password** there for you:
+
+```
+rtsp://CAMERA:554/stream1
+```
+
+The same stream with placeholders, which the saved settings keep as written:
+
+```
+rtsp://{user}:{password}@CAMERA:554/stream1
+```
+
+Your camera's manual lists its own paths. A snapshot and a stream are often both published, for example `http://observatory-cam.local/snapshot.jpg` and `rtsp://observatory-cam.local:554/stream1`.
 
 ## Snapshots, Live View, and Auto-Reconnect
 
@@ -1007,6 +1035,8 @@ A pointing file (`.apdat`) is plain text: the line `APDAT 1`, a header of `key: 
 ## Observatory Camera
 
 **Start Live View is missing or says Qt Multimedia could not be loaded.** The player and Qt's LGPL FFmpeg are included on Linux, macOS, and Windows. Run `amop --check-live-view` to check it.
+
+**Host requires authentication.** The camera wants credentials in the URL (use `{user}` and `{password}`, or the aliases `{pwd}` and `{pass}`) or different HTTP credentials than the ones in **Username** and **Password**.
 
 **The Ring snapshot is old.** Ring only keeps pictures from motion and live sessions. Start Live View for a few seconds, then click **Snapshot**.
 
